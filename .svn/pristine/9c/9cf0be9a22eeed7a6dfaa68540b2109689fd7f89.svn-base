@@ -1,0 +1,10 @@
+﻿<!DOCTYPE html>
+<html>
+<body>
+
+<font color="Green">Green color Text</font><br />
+
+<font color="#084a8c">Navy Blue color using Hex code</font><br />
+
+</body>
+</html>

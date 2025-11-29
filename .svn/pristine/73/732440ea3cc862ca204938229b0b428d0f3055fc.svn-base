@@ -1,0 +1,13 @@
+﻿<!DOCTYPE html>
+<html>
+<body>
+
+	<dl>
+	<dt><b>Database</b></dt>
+	<dd>Stores data in organised way.</dd>
+	<dt><b>SQL</b></dt>
+	<dd>Structred Query Language.</dd>
+	</dl>
+
+</body>
+</html>

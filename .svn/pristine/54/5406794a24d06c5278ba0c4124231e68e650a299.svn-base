@@ -1,0 +1,247 @@
+<%@ Page Language="C#" AutoEventWireup="true" CodeFile="HTML Element.aspx.cs" Inherits="HTML_HTML_Element" %>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html style="height: 100%;" lang="en-US">
+<head> 
+    <meta http-equiv="content-type" content="text/html; charset=windows-1252">
+
+    <%
+            clsHTMLFundasMenu objHTMLFUndasMeta = new clsHTMLFundasMenu();
+                
+            //Left Menu
+            Response.Write(objHTMLFUndasMeta.SQLHTMLMetaTags());
+            objHTMLFUndasMeta = null;    
+    %>
+
+    <title> HTML Tutorial - The &lt;html&gt; Element </title>
+    <!-- Main -->
+    <link rel="stylesheet" type="text/css" href="../javascript/mainstyle.css">
+    <link href="../Styles/Site.css" rel="stylesheet" type="text/css" />
+</head>
+<!-- body -->
+
+<body style="position: relative; min-height: 100%; top: 0px;">
+
+<form id="form1" runat="server">
+
+<div id="top">
+	<%
+        //Top Banner Image     
+        clsSQLFundasCommon objSQLFundasCommon = new clsSQLFundasCommon();   
+        Response.Write(objSQLFundasCommon.FundasTopBanner());        
+	%>
+	
+    <% 
+        //Top Bar Immediately after the Top Banner
+        clsSQLFundasMenu objSQLLeftMenu = new clsSQLFundasMenu();
+        Response.Write(objSQLLeftMenu.GetTopMenu());
+    %>
+	
+	<div id="page">
+		<!-- Ads -->
+		<%
+		    //Top Middle Row 3 AD's    
+            Response.Write(objSQLLeftMenu.TopMiddle3ADs());
+		%>
+
+        <%-- Required piece of html related to Alignment --%>
+		<div style="clear:both;"></div>
+		
+		<div id="leftTutLinks">
+            <%
+                clsHTMLFundasMenu objHTMLFUndasMenu = new clsHTMLFundasMenu();
+                
+                //Left Menu
+                Response.Write(objHTMLFUndasMenu.GetHTMLTutorialLeftMenu("HTML Element.aspx"));
+                objHTMLFUndasMenu = null;
+            %>
+		</div>  <!-- Closing div leftTutLinks -->
+
+		<div id="main">			
+            <h1 class="mainheading"> Learn &lt;html&gt; <span class="style_h1"> - Element </span></h1><br />
+            <!-- Error message from other pages -->
+
+            <br />
+            <div class="topic">
+            <div class="Previous"><a class="topic" href="#">« Previous Chapter</a></div>
+            <div class="movenext"><a class="topic" href="#">Next Chapter » Update SQL</a></div>
+            </div>
+
+            <h2 class="subheading">HTML Tutorial - &lt;html&gt; Element </h2>
+
+            <br />
+            <div class="runtext15">
+
+                <p>
+                The &lt;html&gt; element is the containing element for the whole HTML document. Each HTML document should have one &lt;html&gt; and each document should end with a closing &lt;/html&gt; tag.
+                </p>
+
+                <p>Following two elements appear as direct children of an &lt;html&gt; element:</p>
+
+                <ul>
+                <li> &lt;head&gt; </li>
+                <li> &lt;body&gt; </li>
+                </ul>
+
+                <p>As such, start and end HTML tags enclose all the other HTML tags you use to describe the Web page.</p>
+
+                <p><b>The &lt;head&gt; Element:</b></p>
+
+                <p>
+                The &lt;head&gt; element is just a container for all other header elements. It should be the first thing to appear after the opening &lt;html&gt; tag.
+                </p>
+
+                <p>Each &lt;head&gt; element should contain a &lt;title&gt; element indicating the title of the document, although it may also contain any combination of the following elements, in any order:</p>
+
+                <ul>
+                <li> The &lt;base&gt; tag is used to areate a "base" url for all links on the page.</li>
+                <li> The &lt;object&gt; tag is designed to include images, JavaScript objects, Flash animations, MP3 files, QuickTime movies and other components of a page.</li>
+                <li> The &lt;link&gt; tag is used to link to an external file, such as a style sheet or JavaScript file.</li>
+                <li> The &lt;style&gt; tag is used to include CSS rules inside the document.</li>
+                <li> The &lt;script&gt; tag is used to include JAVAScript or VBScript inside the document.</li>
+                <li> The &lt;meta&gt; tag includes information about the document such as keywords and a description, which are particularly helpful for search applications.</li>
+                </ul>
+
+                <p><b>Example:</b></p>
+
+                <p>Following is the example of head tag.</p>
+
+                <table class="reference" width="100%">
+                <tr><td><pre>
+                &lt;head&gt; 
+                &lt;title&gt;HTML Basic tags&lt;/title&gt; 
+                &lt;meta name="Keywords" content="HTML, Web Pages" /&gt; 
+                &lt;meta name="description" content="HTML Basic Tags" /&gt; 
+                &lt;base href="http://www.fundasmadeeasy.com" /&gt; 
+                &lt;link rel="stylesheet" type="text/css" href="tp.css" /&gt; 
+                &lt;script type="text/javascript"&gt;
+                document.write("&lt;p&gt;My First JavaScript&lt;p/&gt;");
+                 &lt;/script&gt; 
+                &lt;/head&gt;
+                </pre></td></tr>
+                </table>
+
+                <p><b>The &lt;title&gt; Element:</b></p>
+
+                <p>
+                You should specify a title for every page that you write inside the &lt;title&gt; element. This element is a child of the &lt;head&gt; element. It is used in several ways:</p>
+
+                <ul>
+                <li> It displays at the very top of a browser window. </li>
+                <li> It is used as the default name for a bookmark in browsers such as IE and Netscape. </li>
+                <li> Its is used by search engines that use its content to help index pages. </li>
+                </ul>
+
+                <p>
+                Therefore it is important to use a title that really describes the content of your site. The &lt;title&gt; element should contain only the text for the title and it may not contain any other elements.
+                </p>
+
+                <p><b>Example:</b></p>
+
+                <p> Here is the example of using title tag.</p>
+
+                <table class="reference" width="100%">
+                <tr><td><pre>
+                &lt;head&gt; 
+                &lt;title&gt; HTML Basic tags&lt;/title&gt; 
+                &lt;/head&gt;
+                </pre></td></tr>
+                </table>
+
+                <p><b>The &lt;body&gt; Element:</b></p>
+
+                <p> The &lt;body&gt; element appears after the &lt;head&gt; element and contains the part of the Web page that you actually see in the main browser window, which is sometimes referred to as body content.
+                </p>
+                 
+                <p> A &lt;body&gt; element may contain anything from a couple of paragraphs under a heading to more complicated layouts containing forms and tables. </p>
+                
+                <p> Most of what you will be learning in this and the following five chapters will be written between the opening &lt;body&gt; tag and closing &lt;/body&gt; tag. </p>
+                
+                <p><b>Example:</b></p>
+
+                <p> Here is the example of using body tag. </p>
+
+                <table class="reference" width="100%">
+                <tr><td><pre>
+                &lt;body&gt;
+                &lt;p&gt; This is a paragraph tag.&lt;/p&gt;
+                &lt;/body&gt;
+                </pre></td></tr>
+                </table>
+
+                <p><b>Putting all together:</b></p>
+
+                <p> Now if we will put all these tags together, it will constitute a complete HTML document as follows: </p>
+
+                <table class="reference" width="100%">
+                <tr><td><pre>
+                &lt;html&gt;
+                &lt;head&gt; 
+                &lt;title&gt; HTML Basic tags&lt;/title&gt; 
+                &lt;meta name="Keywords" content="HTML, Web Pages" /&gt; 
+                &lt;meta name="description" content="HTML Basic Tags" /&gt; 
+                &lt;base href="http://www.fundasmadeeasy.com" /&gt; 
+                &lt;link rel="stylesheet" type="text/css" href="tp.css" /&gt; 
+                &lt;script type="text/javascript"&gt;
+                document.write("&lt;p&gt;My First JavaScript&lt;p/&gt;");
+                 &lt;/script&gt;
+                &lt;/head&gt;
+                &lt;body&gt;
+                &lt;p&gt; This is a paragraph tag.&lt;/p&gt;
+                &lt;/body&gt;
+                &lt;/html&gt;
+                </pre></td></tr>
+                </table>
+
+<br />
+<br />
+               
+            </div>  <!-- closing runtext15 -->
+
+            <div class="topic">
+            <div class="Previous"><a class="topic" href="#">« Previous Chapter</a></div>
+            <div class="movenext"><a class="topic" href="SQLExampleUpdate.aspx">Next Chapter » Update SQL</a></div>
+            </div>
+
+        <%
+		    //Bottom Middle 2 AD's    
+            Response.Write(objSQLLeftMenu.BottomMiddle2ADs());
+		%>			
+		</div> <!-- Closing Div for main -->
+		
+		<div id="rightTutLinks">
+        <%
+            //Right Most 3 AD's
+            Response.Write(objSQLLeftMenu.RightMost3Boxes());
+        %>
+		
+        <%
+            //Flying in the Sky AD in the Middle of the webpage
+            Response.Write(objSQLLeftMenu.MiddleWideSkyAD());
+        %>
+
+		</div> <!-- Closing div rightTutLinks -->
+
+		<div style="clear:both;"></div>
+
+		<hr />
+		<div id="footer">
+			<br>
+                
+			<%
+                //If decide to put any footer Links use this Method	 	    
+                Response.Write(objSQLFundasCommon.FundaFooterCode());
+		    %>			
+            
+			<%
+                //For Footer Text HTML
+                Response.Write(objSQLFundasCommon.FooterTextCode());
+                objSQLFundasCommon.DisposeObject(); objSQLFundasCommon = null; 	    
+		     %>							
+		</div> 
+	</div> <!-- Closing div page -->
+</div> <!-- Closing div top -->
+
+</form>
+</body>
+</html>

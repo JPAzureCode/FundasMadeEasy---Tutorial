@@ -1,0 +1,28 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+<script type="text/javascript">
+
+    function ChangeImage() {
+        htmltag = document.getElementById("img1");
+        //htmltag.src = "FundaLogo.jpg";
+
+        if (htmltag.src == "FundaLogo.jpg")
+            htmltag.src = "Funda_Smiley.jpg";
+        else
+            htmltag.src = "FundaLogo.jpg";
+    }
+
+</script>
+</head>
+<body>
+
+<img id="img1" src="FundaLogo.jpg" onclick="ChangeImage()" />
+
+<div id="div1" style="color:Green">
+<h4>Click on the Image to change</h4>
+</div>
+<br />
+
+</body>
+</html>

@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<div style="width:550px">
+
+<div style="background-color:#666633;height:50px;">
+<h1 > Web Page Title goes here..</h1></div>
+
+<div style="background-color:#91916C;height:250px;width:100px;float:left;">
+<b>Main Menu</b><br>
+HTML<br>
+JavaScript<br>
+SQL<br>
+</div>
+
+<div style="background-color:#BEBEBE;height:250px;width:450px;float:left;">
+Your text content here</div>
+
+<div style="background-color:#666633;clear:both;text-align:center;">
+Copyright &copy; FundasMadeEasy. </div>
+
+</div>
+ 
+</body>
+</html>

@@ -1,0 +1,286 @@
+﻿<%@ Page Language="C#" AutoEventWireup="true" CodeFile="HTMLMetaTags.aspx.cs" Inherits="HTML_HTMLMetaTags" %>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html style="height: 100%;" lang="en-US">
+<head> 
+    <meta http-equiv="content-type" content="text/html; charset=windows-1252">
+
+    <%
+            clsHTMLFundasMenu objHTMLFUndasMeta = new clsHTMLFundasMenu();
+                
+            //Left Menu
+            Response.Write(objHTMLFUndasMeta.SQLHTMLMetaTags());
+            objHTMLFUndasMeta = null;    
+    %>
+
+    <title> HTML Tutorial - HTML Meta Tags </title>
+    <!-- Main -->
+    <link rel="stylesheet" type="text/css" href="../javascript/mainstyle.css">
+    <link href="../Styles/Site.css" rel="stylesheet" type="text/css" />
+</head>
+<!-- body -->
+
+<body style="position: relative; min-height: 100%; top: 0px;">
+
+<form id="form1" runat="server">
+
+<div id="top">
+	<%
+        //Top Banner Image     
+        clsSQLFundasCommon objSQLFundasCommon = new clsSQLFundasCommon();   
+        Response.Write(objSQLFundasCommon.FundasTopBanner());        
+	%>
+	
+    <% 
+        //Top Bar Immediately after the Top Banner
+        clsSQLFundasMenu objSQLLeftMenu = new clsSQLFundasMenu();
+        Response.Write(objSQLLeftMenu.GetTopMenu());
+    %>
+	
+	<div id="page">
+		<!-- Ads -->
+		<%
+		    //Top Middle Row 3 AD's    
+            Response.Write(objSQLLeftMenu.TopMiddle3ADs());
+		%>
+
+        <%-- Required piece of html related to Alignment --%>
+		<div style="clear:both;"></div>
+		
+		<div id="leftTutLinks">
+            <%
+                clsHTMLFundasMenu objHTMLFUndasMenu = new clsHTMLFundasMenu();
+                
+                //Left Menu
+                Response.Write(objHTMLFUndasMenu.GetHTMLTutorialLeftMenu("HTMLMetaTags.aspx"));
+                objHTMLFUndasMenu = null;
+            %>
+		</div>  <!-- Closing div leftTutLinks -->
+
+		<div id="main">			
+            <h1 class="mainheading">Learn HTML <span class="style_h1"> - Meta Tags</span></h1><br />
+            <!-- Error message from other pages -->
+
+            <br />
+            <div class="topic">
+            <div class="Previous"><a class="topic" href="#">« Previous Chapter</a></div>
+            <div class="movenext"><a class="topic" href="#">Next Chapter » Update SQL</a></div>
+            </div>
+
+            <h2 class="subheading">HTML Tutorial - Meta Tags</h2>
+
+            <br />
+            <div class="runtext15">
+
+<p>Meta elements provide information about a given Web page, most often to help search engines categorize them correctly. They are inserted into the HTML document, but are often not directly visible to a user visiting the site. Metadata provided by using meta tag is a very important part of the web. It can assist search engines in finding the best match when a user performs a search. Search engines will often look at any metadata attached to a page - especially keywords - and rank it higher than another page with less relevant metadata, or with no metadata at all.</p>
+
+<p>HTML lets you specify metadata - information about a document rather than document content -in a variety of ways. The META element can be used to include name/value pairs describing properties of the HTML document, such as author, Expiry Date, a list of key words, author etc.</p>
+
+<p>The &lt;meta&gt; tag is an empty element and so does not have a closing tag, rather, &lt;meta&gt; tags carry information within attributes, so you need a forward slash character at the end of the element.</p>
+
+<p><b>Adding Meta Tags to Your Documents:</b></p>
+
+<p>You can add metadata to your web pages by placing &lt;meta&gt; tags between the &lt;head&gt; and &lt;/head&gt; tags. The can include the following attributes:</p>
+
+
+<table class="reference" width="100%">
+<tbody>
+	<tr class= "tableheader">
+		<th style="background-color: #2b50c1; color: #FFFFFF" width="20">Attribute</th>
+		<th style="background-color: #2b50c1; color: #FFFFFF" width="250">Description</th>
+	</tr>
+	<tr>
+		<td>
+			<p>
+				Name
+			</p>
+		</td>
+		<td>
+			<p>
+				Name for the property. Can be anything. Examples include, keywords, description, author, revised, generator etc.
+			</p>
+		</td>
+	</tr>
+	<tr>
+		<td>
+			<p>
+				content
+			</p>
+		</td>
+		<td>
+			<p>
+				Specifies the property's value.
+			</p>
+		</td>
+	</tr>
+	<tr>
+		<td>
+			<p>
+				scheme
+			</p>
+		</td>
+		<td>
+			<p>
+				Specifies a scheme to use to interpret the property's value (as declared in the content attribute).
+			</p>
+		</td>
+	</tr>
+	<tr>
+		<td>
+			<p>
+				http-equiv
+			</p>
+		</td>
+		<td>
+			<p>
+				Used for http response message headers. For example http-equiv can be used to refresh the page or to set a cookie. Values include content-type, expires, refresh and set-cookie.
+		</td>
+	</tr>
+</tbody>
+</table>
+
+<p><b>Meta Tag Examples:</b></p>
+
+<p>Let's see few important usage of Meta Tags.</p>
+
+<p><b>Specifying Keywords:</b></p>
+
+<p>
+We specify keywords which will be used by the search engine to search a web page. So using following tag you can specify important keywords related to your page.</p>
+
+<table class="reference" width="100%">
+<tr><td><pre>
+&lt;head&gt; 
+&lt;meta name="keywords" content="HTML, meta tags, metadata" /&gt; 
+&lt;/head&gt; 
+</pre></td></tr>
+</table>
+
+<p><b>Document Description:</b></p>
+
+<p>
+This is again important information and many search engine use this information as well while searching a web page. So you should give an appropriate description of the page.</p>
+
+<table class="reference" width="100%">
+<tr><td><pre>
+&lt;head&gt; 
+&lt;meta name="description" content="Learn about Meta Tags." /&gt; 
+&lt;/head&gt;
+</pre></td></tr>
+</table>
+
+<p><b>Document Revision date:</b></p>
+
+<p>This information tells about last time the document was updated.</p>
+
+<table class="reference" width="100%">
+<tr><td><pre>
+&lt;head&gt; 
+&lt;meta name="revised" content="Tutorialspoint, 6/12/2006" /&gt; 
+&lt;/head&gt;
+</pre></td></tr>
+</table>
+
+<p><b>Document Refreshing:</b></p>
+
+<p>You can specify a duration after which your web page will keep refreshing. If you want your page keep refreshing after every 10 seconds then use the following syntax.</p>
+
+<table class="reference" width="100%">
+<tr><td><pre>
+&lt;head&gt; 
+&lt;meta http-equiv="refresh" content="10" /&gt; 
+&lt;/head&gt;
+</pre></td></tr>
+</table>
+
+<p><b>Page Redirection:</b></p>
+
+<p>You can specify a page redirection using Meta Tag. Following is an example of redirecting current page to another page. You can specify a duration after which page will be redirected.</p>
+
+<table class="reference" width="100%">
+<tr><td><pre>
+&lt;head&gt; 
+&lt;meta http-equiv="refresh" content="10; url=http://www.fundasmadeeasy.com" /&gt; 
+&lt;/head&gt;
+</pre></td></tr>
+</table>
+
+<p><b>Setting Cookies:</b></p>
+
+<p>You can use Meta Tag to store cookies on client side later information can be used by then Web Server to track a site visitor.</p>
+
+<table class="reference" width="100%">
+<tr><td><pre>
+&lt;head&gt; 
+&lt;http-equiv="cookie" content="userid=xyz; expires=Wednesday, 08-Aug-00 23:59:59 GMT; /&gt; 
+&lt;/head&gt;
+</pre></td></tr>
+</table>
+
+<p>If you do not include the expiration date and time, the cookie is considered a session cookie and will be deleted when the user exits the browser.</p>
+
+
+<p><b>Setting Author Name:</b></p>
+
+<p>You can set an author name in a web page using Meta Tag. See an example below:</p>
+
+<table class="reference" width="100%">
+<tr><td><pre>
+&lt;head&gt; 
+&lt;meta name="author" content="Sachin Tendulkar" /&gt; 
+&lt;/head&gt;
+</pre></td></tr>
+</table>
+
+<p>If you do not include the expiration date and time, the cookie is considered a session cookie and will be deleted when the user exits the browser.</p>
+
+<br /> <br />                     
+            </div>  <!-- closing runtext15 -->
+
+            <div class="topic">
+            <div class="Previous"><a class="topic" href="#">« Previous Chapter</a></div>
+            <div class="movenext"><a class="topic" href="SQLExampleUpdate.aspx">Next Chapter » Update SQL</a></div>
+            </div>
+
+        <%
+		    //Bottom Middle 2 AD's    
+            Response.Write(objSQLLeftMenu.BottomMiddle2ADs());
+		%>			
+		</div> <!-- Closing Div for main -->
+		
+		<div id="rightTutLinks">
+        <%
+            //Right Most 3 AD's
+            Response.Write(objSQLLeftMenu.RightMost3Boxes());
+        %>
+		
+        <%
+            //Flying in the Sky AD in the Middle of the webpage
+            Response.Write(objSQLLeftMenu.MiddleWideSkyAD());
+        %>
+
+		</div> <!-- Closing div rightTutLinks -->
+
+		<div style="clear:both;"></div>
+
+		<hr />
+		<div id="footer">
+			<br>
+                
+			<%
+                //If decide to put any footer Links use this Method	 	    
+                Response.Write(objSQLFundasCommon.FundaFooterCode());
+		    %>			
+            
+			<%
+                //For Footer Text HTML
+                Response.Write(objSQLFundasCommon.FooterTextCode());
+                objSQLFundasCommon.DisposeObject(); objSQLFundasCommon = null; 	    
+		     %>							
+		</div> 
+	</div> <!-- Closing div page -->
+</div> <!-- Closing div top -->
+
+</form>
+</body>
+</html>

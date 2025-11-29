@@ -1,0 +1,57 @@
+BACKGROUND
+
+#8A8F05
+
+tAGLINE
+
+#66070F
+
+
+BACKGROUND
+#FFFFFF
+
+Font Color
+544D4F
+
+tAGLINE
+224666
+
+"Chapter" --> "topic"
+
+"prev" --> "Previous"
+
+"next" --> "movenext"
+
+"footerTextInfo" --> "footerText" (change in CSS)
+
+"color_h1" --> "style_h1"
+
+"left_h2" --> "leftheader"
+
+main.css, site.css
+
+-------------------------------------------------------------
+
+Alter Table BrowserStatistics Add ClientIP varchar(25)
+
+clsSQLFundasCommon.cs
+
+clsSQLFundasMenu.cs
+
+-------------------------------------------------------------
+
+"MainHeading" --> "mainheading"
+
+"SubHeading" --> "subheading"
+
+"CodeHighLight" --> "codehighlight"
+
+"HighLightRegister" --> "highlightregister"
+
+"TableHeader" --> "tableheader"
+
+"TableRows" --> "tablerows"
+
+"DemoLinksLeftDiv" --> "demolinksleftdiv"
+
+"demolinkshighligted" --> "demolinkshighligted"

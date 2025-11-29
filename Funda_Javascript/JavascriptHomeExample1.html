@@ -1,0 +1,26 @@
+﻿<!DOCTYPE html>
+<html>
+<body>
+
+<h1>JavaScript Program</h1>
+<p>Click the button to display the date.</p>
+<p id="ShowDate"></p>
+
+<button type="button" onclick="GetDatefunction()">Show Date</button>
+
+<script type="text/javascript">
+function GetDatefunction() {
+
+ var today = new Date();
+
+ var dd = today.getDate();
+ var mm = today.getMonth() + 1; //January is 0`
+ var yyyy = today.getFullYear();
+
+ var today_date = mm + "/" + dd + "/" + yyyy;
+
+ document.getElementById("ShowDate").innerHTML = today_date;
+}
+</script>
+</body>
+</html> 

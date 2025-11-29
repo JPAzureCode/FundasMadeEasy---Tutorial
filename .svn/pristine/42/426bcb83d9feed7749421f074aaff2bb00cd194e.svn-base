@@ -1,0 +1,10 @@
+﻿<!DOCTYPE html>
+<html>
+<body>
+
+<p style="color:blue;">Applying CSS Style Sheet</p> 
+
+<div style="color:green;">CSS Style on div Tag</div> 
+
+</body>
+</html>

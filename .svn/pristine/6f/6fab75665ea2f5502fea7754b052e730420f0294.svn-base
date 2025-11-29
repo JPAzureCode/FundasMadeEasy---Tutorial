@@ -1,0 +1,218 @@
+﻿<%@ Page Language="C#" AutoEventWireup="true" CodeFile="HTMLDivElement.aspx.cs" Inherits="HTML_HTMLDivElement" %>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html style="height: 100%;" lang="en-US">
+<head> 
+    <meta http-equiv="content-type" content="text/html; charset=windows-1252">
+
+    <%
+            clsHTMLFundasMenu objHTMLFUndasMeta = new clsHTMLFundasMenu();
+                
+            //Left Menu
+            Response.Write(objHTMLFUndasMeta.SQLHTMLMetaTags());
+            objHTMLFUndasMeta = null;    
+    %>
+
+    <title> HTML Tutorial - HTML Div Element </title>
+    <!-- Main -->
+    <link rel="stylesheet" type="text/css" href="../javascript/mainstyle.css">
+    <link href="../Styles/Site.css" rel="stylesheet" type="text/css" />
+</head>
+<!-- body -->
+
+<body style="position: relative; min-height: 100%; top: 0px;">
+
+<form id="form1" runat="server">
+
+<div id="top">
+	<%
+        //Top Banner Image     
+        clsSQLFundasCommon objSQLFundasCommon = new clsSQLFundasCommon();   
+        Response.Write(objSQLFundasCommon.FundasTopBanner());        
+	%>
+	
+    <% 
+        //Top Bar Immediately after the Top Banner
+        clsSQLFundasMenu objSQLLeftMenu = new clsSQLFundasMenu();
+        Response.Write(objSQLLeftMenu.GetTopMenu());
+    %>
+	
+	<div id="page">
+		<!-- Ads -->
+		<%
+		    //Top Middle Row 3 AD's    
+            Response.Write(objSQLLeftMenu.TopMiddle3ADs());
+		%>
+
+        <%-- Required piece of html related to Alignment --%>
+		<div style="clear:both;"></div>
+		
+		<div id="leftTutLinks">
+            <%
+                clsHTMLFundasMenu objHTMLFUndasMenu = new clsHTMLFundasMenu();
+                
+                //Left Menu
+                Response.Write(objHTMLFUndasMenu.GetHTMLTutorialLeftMenu("HTMLDivElement.aspx"));
+                objHTMLFUndasMenu = null;
+            %>
+		</div>  <!-- Closing div leftTutLinks -->
+
+		<div id="main">			
+            <h1 class="mainheading">Learn HTML <span class="style_h1"> - HTML Div Element </span></h1><br />
+            <!-- Error message from other pages -->
+
+            <br />
+            <div class="topic">
+            <div class="Previous"><a class="topic" href="#">« Previous Chapter</a></div>
+            <div class="movenext"><a class="topic" href="#">Next Chapter » Update SQL</a></div>
+            </div>
+
+            <h2 class="subheading">HTML Tutorial - HTML Div Element  </h2>
+
+            <br />
+            <div class="runtext15">
+
+                <p>The &lt;div&gt; and &lt;span&gt; elements allow you to group together several elements to create sections or subsections of a page.</p>
+
+                <p>For example, you might want to put all of the footnotes on a page within a &lt;div&gt; element to indicate that all of the elements within that &lt;div&gt; element relate to the footnotes. You might then attach a style to this &lt;div&gt; element so that they appear using a special set of style rules.</p>
+                
+                <p>The &lt;div&gt; element is used to group block-level elements together: </p>
+                
+                <table class="reference" width="100%">
+                <tr><td><pre>
+                &lt;div id="menu" align="middle" &gt;
+                &lt;a href="/index.htm"&gt;HOME&lt;/a&gt; | 
+                &lt;a href="/about/contact_us.htm">CONTACT&lt;/a&gt; | 
+                &lt;a href="/about/index.htm">ABOUT&lt;/a&gt;
+                &lt;/div&gt;
+                &lt;div id="content" align="left" bgcolor="white"&gt;
+                &lt;h5&gt; Content Articles&lt;/h5&gt;
+                &lt;p&gt; Actual content goes here.....&lt;/p&gt;
+                &lt;/div&gt;
+                </pre></td></tr>
+                </table>
+
+                <p><b>This will produce following result:</b></p>
+
+                <table class="reference" width="100%">
+                <tr><td><pre>
+                <div id="menu" align="top-left"><a href="/index.htm">HOME</a> | <a href="/about/contact_us.htm">CONTACT</a> | <a href="/about/index.htm">ABOUT</a>
+                </div>
+                <div id="content" align="left" bgcolor="white">
+                <h5>Content Articles</h5>
+                <p>Actual content goes here.....</p>
+                </div>
+                </pre></td></tr>
+                </table>
+                
+                <p>The &lt;span&gt; element, on the other hand, can be used to group inline elements only. So, if you had a part of a sentence or paragraph you wanted to group together you could use the &lt;span&gt; element.</p>
+                
+                <table class="reference" width="100%">
+                <tr><td><pre>
+                &lt;div&gt;&lt;p&gt;This is the example of &lt;span style="color:green"&gt;span tag&lt;/span&gt; and
+                the &lt;span style="color:purple"&gt;div tag&lt;/span&gt; alongwith CSS&lt;/p&gt;&lt;/div&gt;
+
+                </pre></td></tr>
+                </table>
+
+                <p><b>This will produce following result:</b></p>
+
+                <table class="reference" width="100%">
+                <tr><td><pre>
+                <div><p>This is the example of <span style="color:green">span tag</span> and the <span style="color:purple">div tag</span> alongwith CSS</p></div>
+                </pre></td></tr>
+                </table>
+                
+                <p>These tags are commonly used with CSS to allow you to attach a style to a section of a page.</p>
+
+                <p><b>HTML Comments</b></p>
+                
+                <p>Comments are piece of code which is ignored by any web browser. It is good practice to comment your code, especially in complex documents, to indicate sections of a document, and any other notes to anyone looking at the code. Comments help you and others understand your code.</p>
+                
+                <p>HTML Comment lines are indicated by the special beginning tag &lt;!-- and ending tag --&gt; placed at the beginning and end of EVERY line to be treated as a comment.</p>
+                
+                <p>Comments do not nest, and the double-dash sequence "--" may not appear inside a comment except as part of the closing --&gt; tag. You must also make sure that there are no spaces in the start-of-comment string.</p>
+                
+                <p>For example: Given line is a valid comment in HTML</p>
+
+                <table class="reference" width="100%">
+                <tr><td><pre>
+                &lt;!-- This is commented out --&gt;
+
+                </pre></td></tr>
+                </table>
+                <p>But following line is not a valid comment and will be displayed by the borwser. This is because there is a space between the left angle bracket and the exclamation mark.</p>
+                <table class="reference" width="100%">
+                <tr><td><pre>
+                &lt; !-- This is commented out --&gt;
+
+                </pre></td></tr>
+                </table>
+                
+                <p>Be careful if you use comments to "comment out" HTML that would otherwise be shown to the user, since some older browsers will still pay attention to angle brackets inside the comment and close the comment prematurely -- so that some of the text that was supposed to be inside the comment mistakenly appears as part of the document.</p>
+
+
+                <p><b>Multiline Comments:</b></p>
+                
+                <p>You have seen how to comment a single line in HTML. You can comment multiple lines by the special beginning tag <!-- and ending tag --> placed before the first line and end of the lastline to be treated as a comment.</p>
+                
+                <p>For example:</p>
+                
+                <table class="reference" width="100%">
+                <tr><td><pre>
+                &lt;!-- This is a multiline comment &lt;br /&gt;
+                and can span through as many as lines you like. 
+                --&gt;
+
+                </pre></td></tr>
+                </table>
+                               
+            </div>  <!-- closing runtext15 -->
+
+            <div class="topic">
+            <div class="Previous"><a class="topic" href="#">« Previous Chapter</a></div>
+            <div class="movenext"><a class="topic" href="HTML.aspx">Next Chapter » Update SQL</a></div>
+            </div>
+
+        <%
+		    //Bottom Middle 2 AD's    
+            Response.Write(objSQLLeftMenu.BottomMiddle2ADs());
+		%>			
+		</div> <!-- Closing Div for main -->
+		
+		<div id="rightTutLinks">
+        <%
+            //Right Most 3 AD's
+            Response.Write(objSQLLeftMenu.RightMost3Boxes());
+        %>
+		
+        <%
+            //Flying in the Sky AD in the Middle of the webpage
+            Response.Write(objSQLLeftMenu.MiddleWideSkyAD());
+        %>
+
+		</div> <!-- Closing div rightTutLinks -->
+
+		<div style="clear:both;"></div>
+
+		<hr />
+		<div id="footer">
+			<br>
+                
+			<%
+                //If decide to put any footer Links use this Method	 	    
+                Response.Write(objSQLFundasCommon.FundaFooterCode());
+		    %>			
+            
+			<%
+                //For Footer Text HTML
+                Response.Write(objSQLFundasCommon.FooterTextCode());
+                objSQLFundasCommon.DisposeObject(); objSQLFundasCommon = null; 	    
+		     %>							
+		</div> 
+	</div> <!-- Closing div page -->
+</div> <!-- Closing div top -->
+
+</form>
+</body>
+</html>

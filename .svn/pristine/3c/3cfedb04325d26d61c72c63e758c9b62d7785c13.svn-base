@@ -1,0 +1,15 @@
+﻿<!DOCTYPE html>
+<html>
+<body>
+
+<script>
+    document.write("Javascript Program!")
+</script>
+
+<noscript>Your browser does not support JavaScript!</noscript>
+
+<p>A browser that does not support for JavaScript will display the text in the noscript tag.</p>
+ 
+</body>
+</html>
+

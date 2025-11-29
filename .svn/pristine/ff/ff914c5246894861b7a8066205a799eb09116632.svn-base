@@ -1,0 +1,242 @@
+﻿<%@ Page Language="C#" AutoEventWireup="true" CodeFile="HTMLFormattingTags.aspx.cs" Inherits="HTML_HTMLFormattingTags" %>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html style="height: 100%;" lang="en-US">
+<head> 
+    <meta http-equiv="content-type" content="text/html; charset=windows-1252">
+
+    <%
+            clsHTMLFundasMenu objHTMLFUndasMeta = new clsHTMLFundasMenu();
+                
+            //Left Menu
+            Response.Write(objHTMLFUndasMeta.SQLHTMLMetaTags());
+            objHTMLFUndasMeta = null;    
+    %>
+
+    <title> HTML Tutorial - HTML  </title>
+    <!-- Main -->
+    <link rel="stylesheet" type="text/css" href="../javascript/mainstyle.css">
+    <link href="../Styles/Site.css" rel="stylesheet" type="text/css" />
+</head>
+<!-- body -->
+
+<body style="position: relative; min-height: 100%; top: 0px;">
+
+<form id="form1" runat="server">
+
+<div id="top">
+	<%
+        //Top Banner Image     
+        clsSQLFundasCommon objSQLFundasCommon = new clsSQLFundasCommon();   
+        Response.Write(objSQLFundasCommon.FundasTopBanner());        
+	%>
+	
+    <% 
+        //Top Bar Immediately after the Top Banner
+        clsSQLFundasMenu objSQLLeftMenu = new clsSQLFundasMenu();
+        Response.Write(objSQLLeftMenu.GetTopMenu());
+    %>
+	
+	<div id="page">
+		<!-- Ads -->
+		<%
+		    //Top Middle Row 3 AD's    
+            Response.Write(objSQLLeftMenu.TopMiddle3ADs());
+		%>
+
+        <%-- Required piece of html related to Alignment --%>
+		<div style="clear:both;"></div>
+		
+		<div id="leftTutLinks">
+            <%
+                clsHTMLFundasMenu objHTMLFUndasMenu = new clsHTMLFundasMenu();
+                
+                //Left Menu
+                Response.Write(objHTMLFUndasMenu.GetHTMLTutorialLeftMenu("HTMLTemplate.aspx"));
+                objHTMLFUndasMenu = null;
+            %>
+		</div>  <!-- Closing div leftTutLinks -->
+
+		<div id="main">			
+            <h1 class="mainheading">Learn HTML <span class="style_h1"> - HTML Formatting Tags </span></h1><br />
+            <!-- Error message from other pages -->
+
+            <br />
+            <div class="topic">
+            <div class="Previous"><a class="topic" href="#">« Previous Chapter</a></div>
+            <div class="movenext"><a class="topic" href="#">Next Chapter » Update SQL</a></div>
+            </div>
+
+            <h2 class="subheading"> HTML Tutorial - HTML Formatting Tags </h2>
+
+            <br />
+            <div class="runtext15">
+
+                    <p><b>Strike Text - The &lt;strike&gt; Element:</b></p>
+
+                    <p>Anything that appears in a &lt;strike&gt;...&lt;/strike&gt; element is displayed with strikethrough, which is a thin line through the text:</p>
+
+                    <table class="reference" width="100%">
+                    <tr><td>
+                    <pre> &lt;p&gt;The following word uses a &lt;strike&gt;strikethrough&lt;/strike&gt; typeface.&lt;/p&gt; </pre></td></tr>
+                    </table>
+
+                    <p><b>This will display following result:</b></p>
+
+                    <table class="reference" width="100%">
+                    <tr><td><pre>
+                    The following word uses a <strike>strikethrough</strike> typeface.
+
+                    </pre></td></tr>
+                    </table>
+
+                    <p><b>Monospaced font - The &lt;tt&gt; Element:</b></p>
+
+                    <p>The content of a &lt;tt&gt; element is written in monospaced font. Most fonts are known as variable-width fonts because different letters are of different widths (for example, the letter m is wider than the letter i). In a monospaced font, however, each letter is the same width.</p>
+
+                    <table class="reference" width="100%">
+                    <tr><td>
+                    <pre> &lt;p&gt;The following word uses a &lt;tt&gt;monospaced&lt;/tt&gt; typeface.&lt;/p&gt; </pre></td></tr>
+                    </table>
+
+                    <p><b>This will display following result:</b></p>
+
+                    <table class="reference" width="100%">
+                    <tr><td>
+                    <pre> The following word uses a <tt> monospaced </tt> typeface. </pre></td></tr>
+                    </table>
+
+                    <p><b>Superscript Text - The &lt;sup&gt; Element:
+                    </b></p>
+
+                    <p>The content of a &lt;sup&gt; element is written in superscript; the font size used is the same size as the characters surrounding it but is displayed half a character.s height above the other characters.</p>
+
+                    <table class="reference" width="100%">
+                    <tr><td><pre>
+                    &lt;p&gt;The following word uses a &lt;sup&gt;superscript&lt;/sup&gt; typeface.&lt;/p&gt;
+
+                    </pre></td></tr>
+                    </table>
+
+                    <p><b>This will display following result:</b></p>
+
+                    <table class="reference" width="100%">
+                    <tr><td><pre>
+                    The following word uses a <sup> superscript </sup> typeface.
+
+                    </pre></td></tr>
+                    </table>
+
+                    <p><b>Subscript Text - The &lt;sub&gt; Element:
+                    </b></p>
+
+                    <p>The content of a &lt;sub&gt; element is written in subscript; the font size used is the same as the characters surrounding it, but is displayed half a character.s height beneath the other characters.</p>
+
+                    <table class="reference" width="100%">
+                    <tr><td><pre>
+                    &lt;p&gt;The following word uses a &lt;sub&gt;subscript&lt;/sub&gt; typeface.&lt;/p&gt;
+
+                    </pre></td></tr>
+                    </table>
+
+                    <p><b>This will display following result:</b></p>
+
+                    <table class="reference" width="100%">
+                    <tr><td><pre>
+                    The following word uses a <sub> subscript </sub> typeface.
+
+                    </pre></td></tr>
+                    </table>
+
+                    <p><b>Larger Text - The &lt;big&gt; Element:
+                    </b></p>
+
+                    <p>The content of the &lt;big&gt; element is displayed one font size larger than the rest of the text surrounding it.</p>
+
+                    <table class="reference" width="100%">
+                    <tr><td><pre>
+                    &lt;p&gt;The following word uses a &lt;big&gt;big&lt;/big&gt; typeface.&lt;/p&gt;
+
+                    </pre></td></tr>
+                    </table>
+
+                    <p><b>This will display following result:</b></p>
+
+                    <table class="reference" width="100%">
+                    <tr><td><pre>
+                    The following word uses a <big> big </big> typeface.
+
+                    </pre></td></tr>
+                    </table>
+
+                    <p><b>Larger Text - The &lt;small&gt; Element:
+                    </b></p>
+
+                    <p>The content of the &lt;small&gt; element is displayed one font size larger than the rest of the text surrounding it.</p>
+
+                    <table class="reference" width="100%">
+                    <tr><td><pre>
+                    &lt;p&gt;The following word uses a &lt;small&gt;small&lt;/small&gt; typeface.&lt;/p&gt;
+
+                    </pre></td></tr>
+                    </table>
+
+                    <p><b>This will display following result:</b></p>
+
+                    <table class="reference" width="100%">
+                    <tr><td><pre>
+                    The following word uses a <small> small </small> typeface.
+                    </pre></td></tr>
+                    </table>
+
+                    <br />
+               
+            </div>  <!-- closing runtext15 -->
+
+            <div class="topic">
+            <div class="Previous"><a class="topic" href="#">« Previous Chapter</a></div>
+            <div class="movenext"><a class="topic" href="HTML.aspx">Next Chapter » Update SQL</a></div>
+            </div>
+
+        <%
+		    //Bottom Middle 2 AD's    
+            Response.Write(objSQLLeftMenu.BottomMiddle2ADs());
+		%>			
+		</div> <!-- Closing Div for main -->
+		
+		<div id="rightTutLinks">
+        <%
+            //Right Most 3 AD's
+            Response.Write(objSQLLeftMenu.RightMost3Boxes());
+        %>
+		
+        <%
+            //Flying in the Sky AD in the Middle of the webpage
+            Response.Write(objSQLLeftMenu.MiddleWideSkyAD());
+        %>
+
+		</div> <!-- Closing div rightTutLinks -->
+
+		<div style="clear:both;"></div>
+
+		<hr />
+		<div id="footer">
+			<br>
+                
+			<%
+                //If decide to put any footer Links use this Method	 	    
+                Response.Write(objSQLFundasCommon.FundaFooterCode());
+		    %>			
+            
+			<%
+                //For Footer Text HTML
+                Response.Write(objSQLFundasCommon.FooterTextCode());
+                objSQLFundasCommon.DisposeObject(); objSQLFundasCommon = null; 	    
+		     %>							
+		</div> 
+	</div> <!-- Closing div page -->
+</div> <!-- Closing div top -->
+
+</form>
+</body>
+</html>

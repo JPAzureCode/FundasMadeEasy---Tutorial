@@ -1,0 +1,240 @@
+﻿<%@ Page Language="C#" AutoEventWireup="true" CodeFile="HTMLPreElement.aspx.cs" Inherits="HTML_HTMLPreElement" %>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html style="height: 100%;" lang="en-US">
+<head> 
+    <meta http-equiv="content-type" content="text/html; charset=windows-1252">
+
+    <%
+            clsHTMLFundasMenu objHTMLFUndasMeta = new clsHTMLFundasMenu();
+                
+            //Left Menu
+            Response.Write(objHTMLFUndasMeta.SQLHTMLMetaTags());
+            objHTMLFUndasMeta = null;    
+    %>
+
+    <title> HTML Tutorial - HTML Pre Element </title>
+    <!-- Main -->
+    <link rel="stylesheet" type="text/css" href="../javascript/mainstyle.css">
+    <link href="../Styles/Site.css" rel="stylesheet" type="text/css" />
+</head>
+<!-- body -->
+
+<body style="position: relative; min-height: 100%; top: 0px;">
+
+<form id="form1" runat="server">
+
+<div id="top">
+	<%
+        //Top Banner Image     
+        clsSQLFundasCommon objSQLFundasCommon = new clsSQLFundasCommon();   
+        Response.Write(objSQLFundasCommon.FundasTopBanner());        
+	%>
+	
+    <% 
+        //Top Bar Immediately after the Top Banner
+        clsSQLFundasMenu objSQLLeftMenu = new clsSQLFundasMenu();
+        Response.Write(objSQLLeftMenu.GetTopMenu());
+    %>
+	
+	<div id="page">
+		<!-- Ads -->
+		<%
+		    //Top Middle Row 3 AD's    
+            Response.Write(objSQLLeftMenu.TopMiddle3ADs());
+		%>
+
+        <%-- Required piece of html related to Alignment --%>
+		<div style="clear:both;"></div>
+		
+		<div id="leftTutLinks">
+            <%
+                clsHTMLFundasMenu objHTMLFUndasMenu = new clsHTMLFundasMenu();
+                
+                //Left Menu
+                Response.Write(objHTMLFUndasMenu.GetHTMLTutorialLeftMenu("HTMLPreElement.aspx"));
+                objHTMLFUndasMenu = null;
+            %>
+		</div>  <!-- Closing div leftTutLinks -->
+
+		<div id="main">			
+            <h1 class="mainheading">Learn HTML <span class="style_h1"> - HTML Pre Element </span></h1><br />
+            <!-- Error message from other pages -->
+
+            <br />
+            <div class="topic">
+            <div class="Previous"><a class="topic" href="#">« Previous Chapter</a></div>
+            <div class="movenext"><a class="topic" href="#">Next Chapter » Update SQL</a></div>
+            </div>
+
+            <h2 class="subheading"> HTML Tutorial - HTML Pre Element </h2>
+
+            <br />
+            <div class="runtext15">
+
+        
+                <p>Sometimes you want your text to follow the exact format of how it is written in the HTML document. In those cases, you can use the preformatted tag (&lt;/pre&gt;).</p>
+                
+                <p>Any text between the opening &lt;pre&gt; tag and the closing &lt;/pre&gt; tag will preserve the formatting of the source document.</p>
+                
+                <table class="reference" width="100%">
+                <tr><td><pre>
+                <pre>function test
+                Function( strText ){ 
+                alert (strText) 
+                } </pre>
+                </pre></td></tr>
+                </table>
+
+                <p><b>This will display following result:</b></p>
+
+                <table class="reference" width="100%">
+                <tr><td><pre>
+                function testFunction( strText ){ 
+                alert (strText) 
+                }
+                </pre></td></tr>
+                </table>
+
+                <p><b> Horizontal Rules - The &lt;hr /&gt;  Element </b></p>
+                
+                <p>Horizontal rules are used to visually break up sections of a document. The <hr> tag creates a line from the current position in the document to the right margin and breaks the line accordingly.<p>Any text between the opening &lt;pre&gt; tag and the closing &lt;/pre&gt; tag will preserve the formatting of the source document.</p>
+                
+                <p>For example you may want to give a line between two paragraphs as follows:</p>
+                
+                <table class="reference" width="100%">
+                <tr><td><pre>
+                &lt;p&gt;This is paragraph one and should be on top&lt;/p&gt;
+                &lt;hr /&gt; 
+                &lt;p&gt;This is paragraph two and should be at bottom&lt;/p&gt;
+                </pre></td></tr>
+                </table>
+
+                <p><b>This will display following result:</b></p>
+
+                <table class="reference" width="100%">
+                <tr><td><pre>
+                This is paragraph one and should be on top
+                 <hr /> 
+                This is paragraph two and should be at bottom
+                </pre></td></tr>
+                </table>
+
+                <p>Again &lt;hr /&gt; tag is an example of an empty element, where you do not need opening and closing tags, as there is nothing to go in between them.</p>
+                
+                <p><b>Note:</b> The &lt;hr /&gt; element has a space between the characters br and the forward slash. If you omit this space, older browsers will have trouble rendering the line break, while if you miss the forward slash character and just use &lt;hr&gt; it is not valid XHTML</p>
+                
+                <p><b> Presentational Tags: </b></p>
+                
+                <p>If you use a word processor, you are familiar with the ability to make text bold, italicized, or underlined; these are just three of the ten options available to indicate how text can appear in HTML and XHTML.</p>
+                
+                <p><b> Bold Text - The &lt;b&gt; Element: </b></p>
+
+                <p>Anything that appears in a &lt;b&gt;...&lt;/b&gt; element is displayed in bold, like the word bold here:</p>
+                
+                <table class="reference" width="100%">
+                <tr><td><pre>
+                &lt;p&gt; The following word uses a &lt;b&gt;bold&lt;/b&gt; typeface. &lt;/p&gt;
+
+                </pre></td></tr>
+                </table>
+
+                <p><b>This will display following result:</b></p>
+
+                <table class="reference" width="100%">
+                <tr><td><pre>
+                The following word uses a <b>bold</b> typeface.
+
+                </pre></td></tr>
+                </table>
+
+
+                <p><b>Italic Text - The &lt;i&gt; Element:</b></p>
+
+                <p>Anything that appears in a &lt;i&gt;...&lt;/i&gt; element is displayed in italicized, like the word italicized here:</p>
+
+                <table class="reference" width="100%">
+                <tr><td><pre>
+                <p>The following word uses a &lt;i&gt;italicized&lt;/i&gt; typeface.</p>
+                </pre></td></tr>
+                </table>
+                <p><b>This will display following result:</b></p>
+
+                <table class="reference" width="100%">
+                <tr><td><pre>
+                The following word uses a <i>italicized</i> typeface.
+                </pre></td></tr>
+                </table>
+
+                <p><b>Underlined Text - The &lt;u&gt; Element:</b></p>
+
+                <p>Anything that appears in a &lt;u&gt;...&lt;/u&gt; element is displayed with underline, like the word underlined here:</p>
+
+                <table class="reference" width="100%">
+                <tr><td><pre>
+                <p>The following word uses a &lt;u&gt;underlined&lt;/u&gt; typeface.</p>
+                </pre></td></tr>
+                </table>
+                <p><b>This will display following result:</b></p>
+
+                <table class="reference" width="100%">
+                <tr><td><pre>
+                The following word uses a <u>underlined</u> typeface
+                </pre></td></tr>
+                </table>
+
+                <br /><br />
+
+
+
+
+               
+            </div>  <!-- closing runtext15 -->
+
+            <div class="topic">
+            <div class="Previous"><a class="topic" href="#">« Previous Chapter</a></div>
+            <div class="movenext"><a class="topic" href="HTML.aspx">Next Chapter » Update SQL</a></div>
+            </div>
+
+        <%
+		    //Bottom Middle 2 AD's    
+            Response.Write(objSQLLeftMenu.BottomMiddle2ADs());
+		%>			
+		</div> <!-- Closing Div for main -->
+		
+		<div id="rightTutLinks">
+        <%
+            //Right Most 3 AD's
+            Response.Write(objSQLLeftMenu.RightMost3Boxes());
+        %>
+		
+        <%
+            //Flying in the Sky AD in the Middle of the webpage
+            Response.Write(objSQLLeftMenu.MiddleWideSkyAD());
+        %>
+
+		</div> <!-- Closing div rightTutLinks -->
+
+		<div style="clear:both;"></div>
+
+		<hr />
+		<div id="footer">
+			<br>
+                
+			<%
+                //If decide to put any footer Links use this Method	 	    
+                Response.Write(objSQLFundasCommon.FundaFooterCode());
+		    %>			
+            
+			<%
+                //For Footer Text HTML
+                Response.Write(objSQLFundasCommon.FooterTextCode());
+                objSQLFundasCommon.DisposeObject(); objSQLFundasCommon = null; 	    
+		     %>							
+		</div> 
+	</div> <!-- Closing div page -->
+</div> <!-- Closing div top -->
+
+</form>
+</body>
+</html>

@@ -1,0 +1,293 @@
+<%@ Page Language="C#" AutoEventWireup="true" CodeFile="HTMLFormatting.aspx.cs" Inherits="HTML_HTMLFormatting" %>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html style="height: 100%;" lang="en-US">
+<head> 
+    <meta http-equiv="content-type" content="text/html; charset=windows-1252">
+
+    <%
+            clsHTMLFundasMenu objHTMLFUndasMeta = new clsHTMLFundasMenu();
+                
+            //Left Menu
+            Response.Write(objHTMLFUndasMeta.SQLHTMLMetaTags());
+            objHTMLFUndasMeta = null;    
+    %>
+
+    <title> HTML Tutorial - HTML Formatting </title>
+    <!-- Main -->
+    <link rel="stylesheet" type="text/css" href="../javascript/mainstyle.css">
+    <link href="../Styles/Site.css" rel="stylesheet" type="text/css" />
+</head>
+<!-- body -->
+
+<body style="position: relative; min-height: 100%; top: 0px;">
+
+<form id="form1" runat="server">
+
+<div id="top">
+	<%
+        //Top Banner Image     
+        clsSQLFundasCommon objSQLFundasCommon = new clsSQLFundasCommon();   
+        Response.Write(objSQLFundasCommon.FundasTopBanner());        
+	%>
+	
+    <% 
+        //Top Bar Immediately after the Top Banner
+        clsSQLFundasMenu objSQLLeftMenu = new clsSQLFundasMenu();
+        Response.Write(objSQLLeftMenu.GetTopMenu());
+    %>
+	
+	<div id="page">
+		<!-- Ads -->
+		<%
+		    //Top Middle Row 3 AD's    
+            Response.Write(objSQLLeftMenu.TopMiddle3ADs());
+		%>
+
+        <%-- Required piece of html related to Alignment --%>
+		<div style="clear:both;"></div>
+		
+		<div id="leftTutLinks">
+            <%
+                clsHTMLFundasMenu objHTMLFUndasMenu = new clsHTMLFundasMenu();
+                
+                //Left Menu
+                Response.Write(objHTMLFUndasMenu.GetHTMLTutorialLeftMenu("HTMLFormatting.aspx"));
+                objHTMLFUndasMenu = null;
+            %>
+		</div>  <!-- Closing div leftTutLinks -->
+
+		<div id="main">			
+            <h1 class="mainheading">Learn HTML <span class="style_h1"> - HTML Formatting </span></h1><br />
+            <!-- Error message from other pages -->
+
+            <br />
+            <div class="topic">
+            <div class="Previous"><a class="topic" href="#">« Previous Chapter</a></div>
+            <div class="movenext"><a class="topic" href="#">Next Chapter » Update SQL</a></div>
+            </div>
+
+            <h2 class="subheading"> HTML Tutorial - HTML Formatting </h2>
+
+            <br />
+            <div class="runtext15">
+
+                <p>If you want people to read what you have written, then structuring your text well is even more important on the Web than when writing for print. People have trouble reading wide, long, paragraphs of text on Web sites unless they are broken up well.
+                </p>
+
+                <p>This section will teach you basic text formatting elements like heading elements and paragraph elements.</p>
+
+                <p><b>Whitespace and Flow:</b></p>
+
+                <p>Before you start to mark up your text, it is best to understand what HTML does when it comes across spaces and how browsers treat long sentences and paragraphs of text.
+                </p>
+
+                <p>You might think that if you put several consecutive spaces between two words, the spaces would appear between those words onscreen, but this is not the case; by default, only one space will be displayed. This is known as white <I>space collapsing</I>. So you need to use special HTML tags to create multiple spaces.</p>
+
+                <p>Similarly, if you start a new line in your source document, or you have consecutive empty lines, these will be ignored and simply treated as one space. So you need to use special HTML tags to create more number of empty lines.</p>
+
+                <p><b>Create Headings - The &lt;hn&gt; Elements:</b></p>
+
+                <p>Any documents starts with a heading. You use different sizes for your headings. HTML also have six levels of headings, which use the elements &lt;h1&gt;, &lt;h2&gt;, &lt;h3&gt;, &lt;h4&gt;, &lt;h5&gt;, and &lt;h6&gt;. While displaying any heading, browser adds one line before and after that heading.</p>
+
+                <p><b>Example:</b></p>
+
+                <table class="reference" width="100%">
+                <tr><td><pre>
+                &lt;h1&gt; This is heading 1 &lt;/h1&gt;
+                &lt;h2&gt; This is heading 2 &lt;/h2&gt;
+                &lt;h3&gt; This is heading 3 &lt;/h3&gt;
+                &lt;h4&gt; This is heading 4 &lt;/h4&gt;
+                &lt;h5&gt; This is heading 5 &lt;/h5&gt;
+                &lt;h6&gt; This is heading 6 &lt;/h6&gt;
+                </pre></td></tr>
+                </table>
+
+                <p><b>This will display following result:</b></p>
+
+                <table class="reference" width="100%">
+                <tr><td><pre>
+                <font size="6">This is heading 1 </font>
+
+                <font size="5">This is heading 2 </font>
+
+                <font size="4">This is heading 3 </font>
+
+                <font size="3">This is heading 4 </font>
+
+                <font size="2">This is heading 5 </font>
+
+                <font size="1">This is heading 6 </font>
+
+
+                </pre></td></tr>
+                </table>
+
+                <br /><br />
+
+                <p><b>Create Paragraph - The &lt;p&gt; Element:</b></p>
+
+                <p>The &lt;p&gt; element offers a way to structure your text. Each paragraph of text should go in between an opening &lt;p&gt; and closing &lt;/p&gt; tag as shown below in the example:</p>
+
+                <table class="reference" width="100%">
+                <tr><td><pre>
+                &lt;p&gt;Here is a paragraph of text.&lt;/p&gt;
+
+                &lt;p&gt;Here is a second paragraph of text.&lt;/p&gt; 
+
+                &lt;p&gt;Here is a third paragraph of text.&lt;/p&gt;
+
+                </pre></td></tr>
+                </table>
+
+                <p>This will produce following result: </p>
+
+                <table class="reference" width="100%">
+                <tr><td><pre>
+
+                Here is a paragraph of text.
+
+                Here is a second paragraph of text.
+
+                Here is a third paragraph of text.
+
+                </pre></td></tr>
+                </table>
+
+                <p>You can use align attribute to align your paragraphs.</p>
+
+                <table class="reference" width="100%">
+                <tr><td><pre white-space: normal;>
+                &lt;p align="left"&gt; This is left aligned.&lt;/p&gt;
+                &lt;p align="center"&gt; This is center aligned.&lt;/p&gt;
+                &lt;p align="right"&gt; This is right aligned.&lt;/p&gt;
+                &lt;p align="justify"&gt; This is jutified. This works when you have multiple lines
+                 in your paragraph and you want to justfy all the lines so that they can look
+                 more nice.&lt;/p&gt;
+                </pre></td></tr>
+                </table>
+
+                <p>This will produce following result: </p>
+
+                <table class="reference" width="100%">
+                <tr><td><pre>
+                <p align="left">
+                This is left aligned.</p>
+                <p align="center">
+                This is center aligned.</p>
+                <p align="right">
+                This is right aligned.</p>
+                <p align="justify">
+                This is jutified. This works when you have multiple lines in your paragraph and you want to justfy all the lines so that they can look
+                 more nice.</p>
+
+                </pre></td></tr>
+                </table>
+
+                <p><b>Create Line Breaks - The &lt;br /&gt; Element:</b></p>
+
+                <p>Whenever you use the &lt;br /&gt; element, anything following it starts on the next line. This tag is an example of an empty element, where you do not need opening and closing tags, as there is nothing to go in between them.</p>
+                <p><b>Note:</b> The &lt;br /&gt; element has a space between the characters br and the forward slash. If you omit this space, older browsers will have trouble rendering the line break, while if you miss the forward slash character and just use &lt;br&gt; it is not valid XHTML</p>
+                <p><b>Example:</b></p>
+
+                <table class="reference" width="100%">
+                <tr><td><pre>
+                Hello&lt;br /&gt;
+                Follow the traffic rules carefully, while riding your two wheeler.&lt;br /&gt;
+                Thanks&lt;br /&gt;
+                Sachin Tendulkar
+
+                </pre></td></tr>
+                </table>
+
+                <p>This will produce following result:</p>
+
+                <table class="reference" width="100%">
+                <tr><td><pre>
+                Hello
+
+                Follow the traffic rules carefully, while riding your two wheeler.
+
+                Thanks
+
+                Sachin Tendulkar
+
+                </pre></td></tr>
+                </table>
+
+                <p><b>Centring Content - The &lt;center&gt; Element:</b></p>
+
+                <p>You can use &lt;center&gt; tag to put any content in the center of the page or any table cell.</p>
+
+                <p><b>Example:</b></p>
+
+                <table class="reference" width="100%">
+                <tr><td><pre>
+                &lt;p&gt;This is not in center.&lt;/p&gt;
+                &lt;center&gt;
+                &lt;p&gt;This is in center.&lt;/p&gt;
+                &lt;/center&gt;
+                </pre></td></tr>
+                </table>
+
+                <p>This will produce following result:</p>
+
+                <table class="reference" width="100%">
+                <tr><td><pre>
+                This is not in center.
+
+                <center>This is in center.</center>
+                </pre></td></tr>
+                </table>
+
+                <br /><br />
+
+            </div>  <!-- closing runtext15 -->
+
+            <div class="topic">
+            <div class="Previous"><a class="topic" href="#">« Previous Chapter</a></div>
+            <div class="movenext"><a class="topic" href="HTML.aspx">Next Chapter » Update SQL</a></div>
+            </div>
+
+        <%
+		    //Bottom Middle 2 AD's    
+            Response.Write(objSQLLeftMenu.BottomMiddle2ADs());
+		%>			
+		</div> <!-- Closing Div for main -->
+		
+		<div id="rightTutLinks">
+        <%
+            //Right Most 3 AD's
+            Response.Write(objSQLLeftMenu.RightMost3Boxes());
+        %>
+		
+        <%
+            //Flying in the Sky AD in the Middle of the webpage
+            Response.Write(objSQLLeftMenu.MiddleWideSkyAD());
+        %>
+
+		</div> <!-- Closing div rightTutLinks -->
+
+		<div style="clear:both;"></div>
+
+		<hr />
+		<div id="footer">
+			<br>
+                
+			<%
+                //If decide to put any footer Links use this Method	 	    
+                Response.Write(objSQLFundasCommon.FundaFooterCode());
+		    %>			
+            
+			<%
+                //For Footer Text HTML
+                Response.Write(objSQLFundasCommon.FooterTextCode());
+                objSQLFundasCommon.DisposeObject(); objSQLFundasCommon = null; 	    
+		     %>							
+		</div> 
+	</div> <!-- Closing div page -->
+</div> <!-- Closing div top -->
+
+</form>
+</body>
+</html>

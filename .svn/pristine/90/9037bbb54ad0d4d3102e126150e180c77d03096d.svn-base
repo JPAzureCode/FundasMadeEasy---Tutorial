@@ -1,0 +1,236 @@
+<%@ Page Language="C#" MaintainScrollPositionOnPostback="true" AutoEventWireup="true" CodeFile="ADSQL_JOIN3TblUsage.aspx.cs" Inherits="SQLInteractiveFundas_ADSQL_JOIN3TblUsage" %>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html style="height: 100%;" lang="en-US">
+<head> 
+    <meta http-equiv="content-type" content="text/html; charset=windows-1252">
+
+    <%
+        clsSQLFundasCommon objSQLFundasCommon = new clsSQLFundasCommon();
+        Response.Write(objSQLFundasCommon.SQLMetaTags());
+    %>
+    <title> SQL Tutorial, Interactive SQL JOIN 3 Tables</title>
+    <!-- Main -->
+    <link rel="stylesheet" type="text/css" href="../javascript/mainstyle.css" />
+    <link rel="stylesheet" type="text/css" href="../Styles/Site.css" />
+
+    <!-- Javascript Menu for Interactive SQL Login-->
+    <script src="../Javascript/myJavascriptMenu.js" type="text/javascript"></script>
+
+</head>
+<!-- body -->
+
+<body style="position: relative; min-height: 100%; top: 0px;" onload="javascript:MakeOneVisible('block3','td3');">
+
+<form id="form1" runat="server">
+
+<div id="top">
+	<%
+	    //Top Banner Image   
+        clsSQLFundasCommon objSQLFundasCommon = new clsSQLFundasCommon();
+        Response.Write(objSQLFundasCommon.FundasTopBannerAfterLogin("LearnerID"));   
+	%>
+   
+    <%--Welcome Message after Login--%>
+    <%--<div id="divWelcomeMessage" runat="server"></div>--%>
+    
+    <% 
+        //Top Bar Immediately after the Top Banner
+        clsSQLFundasMenu objSQLLeftMenu = new clsSQLFundasMenu();
+        Response.Write(objSQLLeftMenu.GetTopMenu());
+    %>
+  
+	<div id="page">
+        <!-- Ads -->
+		<%
+		    //Top Middle Row 3 AD's    
+            Response.Write(objSQLLeftMenu.TopMiddle3ADs("LearnerID"));	
+		%>
+		
+        <%-- Required piece of html related to Alignment --%>
+		<div style="clear:both;"></div>
+		
+		<div id="leftTutLinks">
+        <table border="0" cellpadding="0" width="100%">
+        <tr>
+            <td align="left" colspan="2">
+                <table border="0">
+                    <tr>
+                        <td><asp:Image ID="Image3" runat="server" ImageUrl="Img/DownArrow.jpg" /></td>
+                        <td><a href="javascript:MakeInVisible();toggle_visibility('block3','td3');" class="topnav1"> <font color="#66070F">SQL Advanced</font></a></td>
+                    </tr>
+                </table>
+            
+            
+            </td>
+        </tr>
+        <tr> 
+            <td id="td3">&nbsp;&nbsp;</td>
+            <td>
+            <%                
+                Response.Write(objSQLLeftMenu.GetSQLInteractiveMenu("Advanced", "ADSQL_JOIN3TblUsage.aspx"));
+            %>            
+            </td>
+        </tr>
+        <tr>
+            <td align="left" colspan="2">
+                <table border="0">
+                    <tr>
+                        <td><asp:Image ID="Image2" runat="server" ImageUrl="Img/DownArrow.jpg" /></td>
+                        <td><a href="javascript:MakeInVisible();toggle_visibility('block2','td2');" class="topnav1"><font color="#66070F"> SQL Medium</font></a></td>
+                    </tr>
+                </table>
+            
+            
+            </td>
+        </tr>
+        <tr> 
+            <td id="td2">&nbsp;&nbsp;</td>
+            <td>
+            <%
+                Response.Write(objSQLLeftMenu.GetSQLInteractiveMenu("Medium", "ADSQL_JOIN3TblUsage.aspx"));
+            %>
+            </td>
+        </tr>
+        <tr>            
+            <td align="left" colspan="2">
+                <table border="0">
+                    <tr>
+                        <td><asp:Image ID="Image1" runat="server" ImageUrl="Img/DownArrow.jpg" /></td>
+                        <td><a href="javascript:MakeInVisible();toggle_visibility('block1','td1');" class="topnav1"> <font color="#66070F">SQL Basic</font></a></td>
+                    </tr>
+                </table>
+            </td>
+        </tr>
+        <tr> 
+            <td id="td1">&nbsp;&nbsp;</td>
+            <td>
+            <%
+                Response.Write(objSQLLeftMenu.GetSQLInteractiveMenu("Basic", "ADSQL_JOIN3TblUsage.aspx"));                
+            %>
+            </td>
+        </tr>
+    </table> 
+		</div> <!-- Closing div leftTutLinks -->
+
+		<div id="main">			
+            <h1 class="mainheading">Learn From <span class="style_h1"> - Interactive SQL</span></h1>
+            
+            <br />
+
+            <h2 class="subheading"> SQL JOIN 3 Tables</h2> <br />
+
+            <div class="runtext15">
+
+            Usually there are more than one way of achieving the desired Resultset using SQL. 
+            Here we show you two ways of achieveing the same result.<br /><br />
+
+            SQL to JOIN 3 Tables to get info. Here we use 3 Tables Employees, Department and Designation.            
+            <br /><br />
+
+            Below is shown the "Employees" table:            
+
+            <br /><br />
+            <div id="divEmployeesTBL" runat="server" ></div>
+            <br />
+            
+            Show Below is the "Department" table:            
+
+            <br /><br />
+            <div id="divDepartmentTBL" runat="server" ></div>
+            <br />
+
+            Below is shown the "Designation" table:            
+
+            <br /><br />
+            <div id="divDesignationTBL" runat="server" ></div>
+            <br />
+            <h2 class="subheading">SQL Using INNER JOIN</h2><br /><br />            
+
+            In the Employees table EmployeeID is the Primary Key. DeptID and DesignationID are Foreign Keys. <br /><br />
+
+            To display the Employee details along with Department Name and Designation.<br />
+            
+            <div class="codehighlight">                    
+                Select Employees.EmployeeID, Employees.EmployeeName, Employees.DeptID, Department.DeptName, <br />
+                Employees.DesignationID, Designation.Designation <br />
+                From Employees <br />
+                INNER JOIN Department on Employees.DeptID = Department.DeptID <br />
+                INNER JOIN Designation on Employees.DesignationID = Designation.DesignationId;
+            </div>
+            <br /><br />
+
+            <h2 class="subheading">Above Query Result achieved using SUBQUERY</h2><br /><br />  
+
+            To display the Employee details along with Department Name and Designation.<br />
+            
+            <div class="codehighlight">                    
+                Select Emp.EmployeeID, Emp.EmployeeName, <br />
+                Emp.DeptID, <br />
+                (Select DeptName From Department where DeptID = Emp.DeptID) as DeptName, <br />
+                Emp.DesignationId, <br />
+                (Select Designation from Designation where Designation.DesignationID = Emp.DesignationID) as Desig<br />
+                From Employees Emp;
+            </div>
+            <br /><br />
+
+            </div> <!-- Closing div runtext15 -->
+
+            <b>Execute :</b>    <br />            
+            <asp:TextBox ID="txtSQLSelect" runat="server" TextMode="MultiLine" Columns="90"  class="sqlinputbox"
+                Rows="10"></asp:TextBox><br />    <br />    
+                
+            <asp:Button ID="BtnSubmitForSelect" runat="server" Text="View Result" onclick="BtnSubmitForSelect_Click"
+                    /> <br />    <br />    
+                    
+            <h2 id="h2" runat="server" class="subheading">Resultset:</h2>
+            <div runat="server" id="divGridViewResult" style="overflow-x: scroll;"  ></div><br /><br />
+        
+	    <%
+	        //Top link HTML Code
+            Response.Write(objSQLLeftMenu.GoToTop());
+        %>             
+
+        <%
+		    //Bottom Middle 2 AD's    
+            Response.Write(objSQLLeftMenu.BottomMiddle2ADs());
+		%>	
+		</div> <!-- Closing div main -->
+		
+	    <div id="rightTutLinks">
+        <%
+            //Right Most 3 AD's
+            Response.Write(objSQLLeftMenu.RightMost3Boxes("LearnerID"));
+        %>
+		
+        <%
+            //Flying in the Sky AD in the Middle of the webpage
+            Response.Write(objSQLLeftMenu.MiddleWideSkyAD());
+            objSQLLeftMenu = null;
+        %>
+
+		</div> <!-- Closing div rightTutLinks -->
+
+		<div style="clear:both;"></div>
+		
+		<hr />
+		<div id="footer">
+			<br>
+                
+			<%
+		        //If decide to put any footer Links use this Method	    
+                Response.Write(objSQLFundasCommon.FundaFooterCode());
+		    %>			
+            
+			<%
+                //For Footer Text HTML
+                Response.Write(objSQLFundasCommon.FooterTextCode());
+                objSQLFundasCommon.DisposeObject(); objSQLFundasCommon = null; 	     
+		     %>							
+		</div> 
+	</div> <!-- Closing div page -->
+</div> <!-- Closing div top -->
+
+</form>
+</body>
+</html>

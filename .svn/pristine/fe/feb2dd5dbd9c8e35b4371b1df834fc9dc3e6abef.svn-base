@@ -1,0 +1,12 @@
+﻿<!DOCTYPE html>
+<html>
+<body>
+
+<a href="http://www.fundasmadeeasy.com/"target="_blank">Home Page - <b>Loads in New Window</b></a><br><br>
+
+<a href="http://www.fundasmadeeasy.com/SQLInteractiveFundas/ADSQL_PracticeSimpleSQL.aspx" target="_self">Learn Programmer Level SQL- <b>Loads in the Current window</b></a><br><br>
+
+<a href="http://www.fundasmadeeasy.com/AboutUs/ContactUs.aspx" target="_top">Contact US - <b>Loads in the same window</b></a>
+
+</body>
+</html>

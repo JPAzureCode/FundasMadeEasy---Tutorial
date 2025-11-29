@@ -1,0 +1,188 @@
+<%@ Page Language="C#" AutoEventWireup="true" CodeFile="HTMLFontsColor.aspx.cs" Inherits="HTML_HTMLFontsColor" %>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html style="height: 100%;" lang="en-US">
+<head> 
+    <meta http-equiv="content-type" content="text/html; charset=windows-1252">
+
+    <%
+            clsHTMLFundasMenu objHTMLFUndasMeta = new clsHTMLFundasMenu();
+                
+            //Left Menu
+            Response.Write(objHTMLFUndasMeta.SQLHTMLMetaTags());
+            objHTMLFUndasMeta = null;    
+    %>
+
+    <title> HTML Tutorial - HTML Fonts Color </title>
+    <!-- Main -->
+    <link rel="stylesheet" type="text/css" href="../javascript/mainstyle.css">
+    <link href="../Styles/Site.css" rel="stylesheet" type="text/css" />
+</head>
+<!-- body -->
+
+<body style="position: relative; min-height: 100%; top: 0px;">
+
+<form id="form1" runat="server">
+
+<div id="top">
+	<%
+        //Top Banner Image     
+        clsSQLFundasCommon objSQLFundasCommon = new clsSQLFundasCommon();   
+        Response.Write(objSQLFundasCommon.FundasTopBanner());        
+	%>
+	
+    <% 
+        //Top Bar Immediately after the Top Banner
+        clsSQLFundasMenu objSQLLeftMenu = new clsSQLFundasMenu();
+        Response.Write(objSQLLeftMenu.GetTopMenu());
+    %>
+	
+	<div id="page">
+		<!-- Ads -->
+		<%
+		    //Top Middle Row 3 AD's    
+            Response.Write(objSQLLeftMenu.TopMiddle3ADs());
+		%>
+
+        <%-- Required piece of html related to Alignment --%>
+		<div style="clear:both;"></div>
+		
+		<div id="leftTutLinks">
+            <%
+                clsHTMLFundasMenu objHTMLFUndasMenu = new clsHTMLFundasMenu();
+                
+                //Left Menu
+                Response.Write(objHTMLFUndasMenu.GetHTMLTutorialLeftMenu("HTMLFontsColor.aspx"));
+                objHTMLFUndasMenu = null;
+            %>
+		</div>  <!-- Closing div leftTutLinks -->
+
+		<div id="main">			
+            <h1 class="mainheading">Learn HTML <span class="style_h1"> - HTML Fonts Color </span></h1><br />
+            <!-- Error message from other pages -->
+
+            <br />
+            <div class="topic">
+            <div class="Previous"><a class="topic" href="#">« Previous Chapter</a></div>
+            <div class="movenext"><a class="topic" href="#">Next Chapter » Update SQL</a></div>
+            </div>
+
+            <h2 class="subheading">HTML Tutorial - HTML Fonts Color </h2>
+
+            <br />
+            <div class="runtext15">
+
+                <p> You can set any font color you like using color attribute. You can specify the color that you want by either the color name or hexadecimal code for that color.</p>
+
+                <p><b>Example:</b></p>
+
+                <table class="reference" width="100%">
+                <tr><td><pre>
+                &lt;font color="#FF00FF"&gt;This text is hexcolor #FF00FF&lt;/font&gt;
+                &lt;font color="red">This text is red&lt;/font&gt;
+
+                </pre></td></tr>
+                </table>
+
+                <p><b>This will display following result:</b></p>
+
+                <table class="reference" width="100%">
+                <tr><td><pre>
+                <font color="#FF00FF">This text is hexcolor #FF00FF</font>
+                <font color="red">This text is red</font>
+
+                </pre></td></tr>
+                </table>
+
+                <p><b>The &lt;basefont&gt; Element:</b></p>
+
+                <p>The &lt;basefont&gt; element is supposed to set a default font size, color, and typeface for any parts of the document that are not otherwise contained within a &lt;font&gt; element. You can then use the &lt;font&gt; elements to override the &lt;basefont&gt; settings.</p>
+
+                <p>The attributes that the <basefont> element takes are exactly the same as for the <font> element. You can also set the size of fonts relative to the size of the <basefont> by giving them a value of +1 for a size larger or -2 for two sizes smaller.</p>
+
+                <p><b>NOTE:</b> This element is deprecated in HTML 4 and will be removed from HTML, the preferred option is to use CSS styles. Your browser may not have support for this tag.</p>
+
+                <p><b>Example:</b></p>
+
+                <table class="reference" width="100%">
+                <tr><td>
+                <pre>
+                &lt;basefont face="arial, verdana, sans-serif" size="2" color="#ff0000"&gt;
+                &lt;p&gt;This is the page's default font.&lt;/p&gt;
+                &lt;h2&gt;Example of the &lt;basefont&gt; Element&lt;/h2>
+                &lt;p&gt;&lt;font size="+2" color="darkgray"&gt;Here is some darkgray text two sizes larger&lt;/font&gt;&lt;/p&gt;
+                &lt;p&gt;&lt;font face="courier" size="-1" color="#000000">Here is a courier font, a size smaller, in black&lt;/font&gt;&lt;/p&gt;
+
+                </pre>
+                </td></tr>
+                </table>
+
+                <p><b>This will display following result:</b></p>
+
+                <table class="reference" width="100%">
+                <tr><td>
+                <pre><basefont face="arial, verdana, sans-serif" size="2" color="#ff0000">
+                <p>This is the page's default font.</p>
+                <h2>Example of the &lt;basefont&gt; Element</h2>
+                <p><font size="+2" color="darkgray">Here is some darkgray text two sizes larger</font></p>
+                <p><font face="courier" size="-1" color="#000000">Here is a courier font, a size smaller, in black</font></p>
+
+                </pre>
+                </td></tr>
+                </table>
+
+                <p>As you can see, the default font now takes on the properties specified in the &lt;basefont&gt; element. It is red, size 2, and uses the Arial typeface.</p>
+
+                <p>The paragraph after the &lt;h2&gt; element uses a font size two sizes larger than the default size and is gray text, whereas the following paragraph uses a font one size smaller than the default font. You can also see that the color of this font is black (overriding the default).</p>
+
+                <br /><br />
+               
+            </div>  <!-- closing runtext15 -->
+
+            <div class="topic">
+            <div class="Previous"><a class="topic" href="#">« Previous Chapter</a></div>
+            <div class="movenext"><a class="topic" href="HTML.aspx">Next Chapter » Update SQL</a></div>
+            </div>
+
+        <%
+		    //Bottom Middle 2 AD's    
+            Response.Write(objSQLLeftMenu.BottomMiddle2ADs());
+		%>			
+		</div> <!-- Closing Div for main -->
+		
+		<div id="rightTutLinks">
+        <%
+            //Right Most 3 AD's
+            Response.Write(objSQLLeftMenu.RightMost3Boxes());
+        %>
+		
+        <%
+            //Flying in the Sky AD in the Middle of the webpage
+            Response.Write(objSQLLeftMenu.MiddleWideSkyAD());
+        %>
+
+		</div> <!-- Closing div rightTutLinks -->
+
+		<div style="clear:both;"></div>
+
+		<hr />
+		<div id="footer">
+			<br>
+                
+			<%
+                //If decide to put any footer Links use this Method	 	    
+                Response.Write(objSQLFundasCommon.FundaFooterCode());
+		    %>			
+            
+			<%
+                //For Footer Text HTML
+                Response.Write(objSQLFundasCommon.FooterTextCode());
+                objSQLFundasCommon.DisposeObject(); objSQLFundasCommon = null; 	    
+		     %>							
+		</div> 
+	</div> <!-- Closing div page -->
+</div> <!-- Closing div top -->
+
+</form>
+</body>
+</html>

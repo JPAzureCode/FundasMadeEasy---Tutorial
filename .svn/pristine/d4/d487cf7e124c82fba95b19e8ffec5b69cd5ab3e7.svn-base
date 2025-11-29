@@ -1,0 +1,209 @@
+<%@ Page Language="C#" MaintainScrollPositionOnPostback="true" AutoEventWireup="true" CodeFile="SUMUsageSQL.aspx.cs" Inherits="SQLInteractiveFundas_SUMUsageSQL" %>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html style="height: 100%;" lang="en-US">
+<head> 
+    <meta http-equiv="content-type" content="text/html; charset=windows-1252">
+
+    <%
+        clsSQLFundasCommon objSQLFundasCommon = new clsSQLFundasCommon();
+        Response.Write(objSQLFundasCommon.SQLMetaTags());
+    %>
+    <title> SQL Tutorial, Interactive SQL SUM() Function</title>
+    <!-- Main -->
+    <link rel="stylesheet" type="text/css" href="../javascript/mainstyle.css" />
+    <link rel="stylesheet" type="text/css" href="../Styles/Site.css" />
+
+    <!-- Javascript Menu for Interactive SQL Login-->
+    <script src="../Javascript/myJavascriptMenu.js" type="text/javascript"></script>
+
+</head>
+<!-- body -->
+
+<body style="position: relative; min-height: 100%; top: 0px;" onload="javascript:MakeOneVisible('block1','td1');">
+
+<form id="form1" runat="server">
+
+<div id="top">
+	<%
+	    //Top Banner Image   
+        clsSQLFundasCommon objSQLFundasCommon = new clsSQLFundasCommon();
+        Response.Write(objSQLFundasCommon.FundasTopBannerAfterLogin("LearnerID"));            
+	%>
+   
+    <%--Welcome Message after Login--%>
+    <%--<div id="divWelcomeMessage" runat="server"></div>--%>
+    
+    <% 
+        //Top Bar Immediately after the Top Banner
+        clsSQLFundasMenu objSQLLeftMenu = new clsSQLFundasMenu();
+        Response.Write(objSQLLeftMenu.GetTopMenu());
+    %>
+  
+	<div id="page">
+        <!-- Ads -->
+		<%
+		    //Top Middle Row 3 AD's    
+            Response.Write(objSQLLeftMenu.TopMiddle3ADs("LearnerID"));	
+		%>
+		
+        <%-- Required piece of html related to Alignment --%>
+		<div style="clear:both;"></div>
+		
+		<div id="leftTutLinks">
+        <table border="0" cellpadding="0" width="100%">
+        <tr>
+            <td align="left" colspan="2">
+                <table border="0">
+                    <tr>
+                        <td><asp:Image ID="Image3" runat="server" ImageUrl="Img/DownArrow.jpg" /></td>
+                        <td><a href="javascript:MakeInVisible();toggle_visibility('block3','td3');" class="topnav1"> <font color="#66070F">SQL Advanced</font></a></td>
+                    </tr>
+                </table>
+            
+            
+            </td>
+        </tr>
+        <tr> 
+            <td id="td3">&nbsp;&nbsp;</td>
+            <td>
+            <%                
+                Response.Write(objSQLLeftMenu.GetSQLInteractiveMenu("Advanced", "SUMUsageSQL.aspx"));
+            %>            
+            </td>
+        </tr>
+        <tr>
+            <td align="left" colspan="2">
+                <table border="0">
+                    <tr>
+                        <td><asp:Image ID="Image2" runat="server" ImageUrl="Img/DownArrow.jpg" /></td>
+                        <td><a href="javascript:MakeInVisible();toggle_visibility('block2','td2');" class="topnav1"><font color="#66070F"> SQL Medium</font></a></td>
+                    </tr>
+                </table>
+            
+            
+            </td>
+        </tr>
+        <tr> 
+            <td id="td2">&nbsp;&nbsp;</td>
+            <td>
+            <%
+                Response.Write(objSQLLeftMenu.GetSQLInteractiveMenu("Medium", "SUMUsageSQL.aspx"));
+            %>
+            </td>
+        </tr>
+        <tr>            
+            <td align="left" colspan="2">
+                <table border="0">
+                    <tr>
+                        <td><asp:Image ID="Image1" runat="server" ImageUrl="Img/DownArrow.jpg" /></td>
+                        <td><a href="javascript:MakeInVisible();toggle_visibility('block1','td1');" class="topnav1"> <font color="#66070F">SQL Basic</font></a></td>
+                    </tr>
+                </table>
+            </td>
+        </tr>
+        <tr> 
+            <td id="td1">&nbsp;&nbsp;</td>
+            <td>
+            <%
+                Response.Write(objSQLLeftMenu.GetSQLInteractiveMenu("Basic", "SUMUsageSQL.aspx"));                
+            %>
+            </td>
+        </tr>
+    </table> 
+		</div> <!-- Closing div leftTutLinks -->
+
+		<div id="main">			
+            <h1 class="mainheading">Learn From <span class="style_h1"> - Interactive SQL</span></h1>
+            
+            <br />
+            
+            <h2 class="subheading"> SQL SUM() Function</h2> <br />
+
+            <div class="runtext15">
+            
+            SUM() function adds all the values of the specified numeric column on which it is used.<br /><br />
+                        
+            <h2 class="subheading">SQL SUM() Syntax</h2>
+            <br />
+
+            <div class="codehighlight">
+                SELECT SUM(column_name) <br />
+                FROM table_name
+            </div>
+            
+             <br /><br />
+            Below is shown the "Orders" table:            
+
+            <br />
+            <div id="divOrdersTBL" runat="server" ></div>
+            <br /><br />
+
+            <h2 class="subheading">SQL SUM() Example</h2><br />
+
+            To add all the values of the Amount column in the Orders table.
+            <div class="codehighlight">
+            Select SUM(Amount) as TotalAmount from Orders;
+            </div>            
+            <br />
+        
+            <b>Execute :</b>    <br />            
+            <asp:TextBox ID="txtSQLSelect" runat="server" TextMode="MultiLine" Columns="90"  class="sqlinputbox"
+                Rows="10"></asp:TextBox><br />    <br />    
+                
+            <asp:Button ID="BtnSubmitForSelect" runat="server" Text="View Result" onclick="BtnSubmitForSelect_Click"
+                    /> <br />    <br />    
+                    
+            <h2 id="h2" runat="server" class="subheading">Resultset:</h2>
+            <div runat="server" id="divGridViewResult" style="overflow-x: scroll;"  ></div><br /><br />
+        
+	    <%
+	        //Top link HTML Code
+            Response.Write(objSQLLeftMenu.GoToTop());
+        %>
+
+             </div> <!-- Closing runtext15 -->
+
+        <%
+		    //Bottom Middle 2 AD's    
+            Response.Write(objSQLLeftMenu.BottomMiddle2ADs());
+		%>	
+		</div> <!-- Closing div main -->
+		
+	    <div id="rightTutLinks">
+        <%
+            //Right Most 3 AD's
+            Response.Write(objSQLLeftMenu.RightMost3Boxes("LearnerID"));
+        %>
+		
+        <%
+            //Flying in the Sky AD in the Middle of the webpage
+            Response.Write(objSQLLeftMenu.MiddleWideSkyAD());
+            objSQLLeftMenu = null;
+        %>
+
+		</div> <!-- Closing div rightTutLinks -->
+
+		<div style="clear:both;"></div>
+		
+		<hr />
+		<div id="footer">
+			<br>
+                
+			<%
+		        //If decide to put any footer Links use this Method	    
+                Response.Write(objSQLFundasCommon.FundaFooterCode());
+		    %>			
+            
+			<%
+                //For Footer Text HTML
+                Response.Write(objSQLFundasCommon.FooterTextCode());
+                objSQLFundasCommon.DisposeObject(); objSQLFundasCommon = null; 	     
+		     %>							
+		</div> 
+	</div> <!-- Closing div page -->
+</div> <!-- Closing div top -->
+
+</form>
+</body>
+</html>

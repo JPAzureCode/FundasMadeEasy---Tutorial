@@ -1,0 +1,163 @@
+<%@ Page Language="C#" AutoEventWireup="true" CodeFile="HTMLTags.aspx.cs" Inherits="HTML_HTMLTags" %>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html style="height: 100%;" lang="en-US">
+<head> 
+    <meta http-equiv="content-type" content="text/html; charset=windows-1252">
+
+    <%
+        clsSQLFundasCommon objSQLFundasCommon = new clsSQLFundasCommon();
+        Response.Write(objSQLFundasCommon.SQLMetaTags());
+    %>
+
+    <title> HTML Tutorial - HTML Tags </title>
+    <!-- Main -->
+    <link rel="stylesheet" type="text/css" href="../javascript/mainstyle.css">
+    <link href="../Styles/Site.css" rel="stylesheet" type="text/css" />
+</head>
+<!-- body -->
+
+<body style="position: relative; min-height: 100%; top: 0px;">
+
+<form id="form1" runat="server">
+
+<div id="top">
+	<%
+        //Top Banner Image     
+        clsSQLFundasCommon objSQLFundasCommon = new clsSQLFundasCommon();   
+        Response.Write(objSQLFundasCommon.FundasTopBanner());        
+	%>
+	
+    <% 
+        //Top Bar Immediately after the Top Banner
+        clsSQLFundasMenu objSQLLeftMenu = new clsSQLFundasMenu();
+        Response.Write(objSQLLeftMenu.GetTopMenu());
+    %>
+	
+	<div id="page">
+		<!-- Ads -->
+		<%
+		    //Top Middle Row 3 AD's    
+            Response.Write(objSQLLeftMenu.TopMiddle3ADs());
+		%>
+
+        <%-- Required piece of html related to Alignment --%>
+		<div style="clear:both;"></div>
+		
+		<div id="leftTutLinks">
+            <%
+                clsHTMLFundasMenu objHTMLFUndasMenu = new clsHTMLFundasMenu();
+                
+                //Left Menu
+                Response.Write(objHTMLFUndasMenu.GetHTMLTutorialLeftMenu("HTMLTags.aspx"));
+                objHTMLFUndasMenu = null;
+            %>
+		</div>  <!-- Closing div leftTutLinks -->
+
+		<div id="main">			
+            <h1 class="mainheading"> HTML <span class="style_h1"> - Tags and Elements </span></h1><br />
+            <!-- Error message from other pages -->
+
+            <br />
+            <div class="topic">
+            <div class="Previous"><a class="topic" href="#">« Previous Chapter</a></div>
+            <div class="movenext"><a class="topic" href="#">Next Chapter » Update SQL</a></div>
+            </div>
+
+            <h2 class="subheading"> HTML Tutorial - HTML Tags and Elements </h2>
+
+            <br />
+            <div class="runtext15">
+            
+            <p>
+            HTML language is a markup language and we use many tags to markup text. In the previous example you have seen &lt;html&gt;, &lt;body&gt; etc. are called HTML tags or HTML elements.
+            </p>
+
+            <p>
+            Every tag consists of a tag name, sometimes followed by an optional list of tag attributes , all placed between opening and closing brackets (&lt; and &gt;). The simplest tag is nothing more than a name appropriately enclosed in brackets, such as &lt;head&gt; and &lt;i&gt;. More complicated tags contain one or more attributes , which specify or modify the behaviour of the tag.
+            </p>
+
+            <p>According to the HTML standard, tag and attribute names are not case-sensitive. There's no difference in effect between &lt;head&gt;,&lt;Head&gt;,&lt;HEAD&gt;, or even &lt;HeaD&gt; they are all equivalent. But with XHTML, case is important: all current standard tag and attribute names are in lowercase.</p>
+
+            <b><p>HTML is Forgiving?</p></b>
+
+            <p>A very good quality associated with all the browsers is that they would not give any error if you have not put any HTML tag or attribute properly. They will just ignore that tag or attribute and will apply only correct tags and attributes before displaying the result.</p>
+            
+            <p>
+            We can not say, HTML is forgiving because this is just a markup language and required to format documents.
+            </p>
+            
+            <hr>
+            <p class="intro">HTML Basic Tags.</p> 
+            <hr>
+
+            <p>
+            The basic structure for all HTML documents is simple and should include the following minimum elements or tags:</p>
+            
+            <ul>
+            <li> &lt;html&gt; - The main container for HTML pages</li>
+            <li> &lt;head&gt; - The container for page header information</li>
+            <li> &lt;title&gt; - The title of the page</li>
+            <li> &lt;body&gt; - The main body of the page</li>
+            </ul>
+            
+            <p>
+            Remember that before an opening &lt;html&gt; tag, an XHTML document can contain the optional XML declaration, and it should always contain a DOCTYPE declaration indicating which version of XHTML it uses.</p>
+            
+            <p>
+            Now we will explain each of these tags one by one. In this tutorial you will find the terms element and tag are used interchangeably.</p>
+
+
+            <br /><br />
+                
+
+               
+            </div>  <!-- closing runtext15 -->
+
+            <div class="topic">
+            <div class="Previous"><a class="topic" href="#">« Previous Chapter</a></div>
+            <div class="movenext"><a class="topic" href="SQLExampleUpdate.aspx">Next Chapter » Update SQL</a></div>
+            </div>
+
+        <%
+		    //Bottom Middle 2 AD's    
+            Response.Write(objSQLLeftMenu.BottomMiddle2ADs());
+		%>			
+		</div> <!-- Closing Div for main -->
+		
+		<div id="rightTutLinks">
+        <%
+            //Right Most 3 AD's
+            Response.Write(objSQLLeftMenu.RightMost3Boxes());
+        %>
+		
+        <%
+            //Flying in the Sky AD in the Middle of the webpage
+            Response.Write(objSQLLeftMenu.MiddleWideSkyAD());
+        %>
+
+		</div> <!-- Closing div rightTutLinks -->
+
+		<div style="clear:both;"></div>
+
+		<hr />
+		<div id="footer">
+			<br>
+                
+			<%
+                //If decide to put any footer Links use this Method	 	    
+                Response.Write(objSQLFundasCommon.FundaFooterCode());
+		    %>			
+            
+			<%
+                //For Footer Text HTML
+                Response.Write(objSQLFundasCommon.FooterTextCode());
+                objSQLFundasCommon.DisposeObject(); objSQLFundasCommon = null; 	    
+		     %>							
+		</div> 
+	</div> <!-- Closing div page -->
+</div> <!-- Closing div top -->
+
+</form>
+</body>
+</html>

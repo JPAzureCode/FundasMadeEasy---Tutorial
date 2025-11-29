@@ -1,0 +1,14 @@
+﻿<!DOCTYPE html>
+<html>
+<body>
+
+<b>Image aligned Right:</b>
+<img src="Funda_Smiley.jpg" width="53" height="43" align="right"> 
+
+ <br><br><hr> 
+
+<b>Image aligned left:</b>
+<img src="Funda_Smiley.jpg" width="53" height="43" align="left"> 
+
+</body>
+</html>

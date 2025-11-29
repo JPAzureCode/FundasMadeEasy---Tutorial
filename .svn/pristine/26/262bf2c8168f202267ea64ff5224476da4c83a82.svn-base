@@ -1,0 +1,10 @@
+﻿<!DOCTYPE html>
+<html>
+<body>
+
+<p>This sentence is visible in the Internet Browsers.</p>
+
+<!-- <p>This sentence is Commented and NOT visible in the Internet Browsers.</p> -->
+
+</body>
+</html>

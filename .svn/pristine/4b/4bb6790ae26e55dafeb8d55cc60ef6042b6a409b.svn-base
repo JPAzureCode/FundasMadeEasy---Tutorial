@@ -1,0 +1,21 @@
+﻿<!DOCTYPE html>
+<html>
+<body>
+
+<table border="1">
+<tr>
+<td rowspan="3">Computer Utilities</td><td>Product</td>
+<td>Price</td>
+</tr>
+<tr>
+<td>DVD Player</td>
+<td>20.00</td>
+</tr>
+<tr>
+<td>Mouse</td>
+<td>10.00</td>
+</tr>
+</table>
+
+</body>
+</html>

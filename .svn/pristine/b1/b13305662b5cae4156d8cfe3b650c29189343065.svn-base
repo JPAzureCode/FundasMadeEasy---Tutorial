@@ -1,0 +1,254 @@
+<%@ Page Language="C#" AutoEventWireup="true" CodeFile="HTMLHyperlinks.aspx.cs" Inherits="HTML_HTMLHyperlinks" %>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html style="height: 100%;" lang="en-US">
+<head> 
+    <meta http-equiv="content-type" content="text/html; charset=windows-1252">
+
+    <%
+            clsHTMLFundasMenu objHTMLFUndasMeta = new clsHTMLFundasMenu();
+                
+            //Left Menu
+            Response.Write(objHTMLFUndasMeta.SQLHTMLMetaTags());
+            objHTMLFUndasMeta = null;    
+    %>
+
+    <title> HTML Tutorial - HTML Hyperlinks </title>
+    <!-- Main -->
+    <link rel="stylesheet" type="text/css" href="../javascript/mainstyle.css">
+    <link href="../Styles/Site.css" rel="stylesheet" type="text/css" />
+</head>
+<!-- body -->
+
+<body style="position: relative; min-height: 100%; top: 0px;">
+
+<form id="form1" runat="server">
+
+<div id="top">
+	<%
+        //Top Banner Image     
+        clsSQLFundasCommon objSQLFundasCommon = new clsSQLFundasCommon();   
+        Response.Write(objSQLFundasCommon.FundasTopBanner());        
+	%>
+	
+    <% 
+        //Top Bar Immediately after the Top Banner
+        clsSQLFundasMenu objSQLLeftMenu = new clsSQLFundasMenu();
+        Response.Write(objSQLLeftMenu.GetTopMenu());
+    %>
+	
+	<div id="page">
+		<!-- Ads -->
+		<%
+		    //Top Middle Row 3 AD's    
+            Response.Write(objSQLLeftMenu.TopMiddle3ADs());
+		%>
+
+        <%-- Required piece of html related to Alignment --%>
+		<div style="clear:both;"></div>
+		
+		<div id="leftTutLinks">
+            <%
+                clsHTMLFundasMenu objHTMLFUndasMenu = new clsHTMLFundasMenu();
+                
+                //Left Menu
+                Response.Write(objHTMLFUndasMenu.GetHTMLTutorialLeftMenu("HTMLHyperlinks.aspx"));
+                objHTMLFUndasMenu = null;
+            %>
+		</div>  <!-- Closing div leftTutLinks -->
+
+		<div id="main">			
+            <h1 class="mainheading">Learn HTML <span class="style_h1"> - HTML Hyperlinks </span></h1><br />
+            <!-- Error message from other pages -->
+
+            <br />
+            <div class="topic">
+            <div class="Previous"><a class="topic" href="#">« Previous Chapter</a></div>
+            <div class="movenext"><a class="topic" href="#">Next Chapter » Update SQL</a></div>
+            </div>
+
+            <h2 class="subheading">HTML Tutorial - HTML Hyperlinks </h2>
+
+            <br />
+            <div class="runtext15">
+
+        
+                    <p>Web pages can contain links that take you directly to other pages and even specific parts of a given page. These links are known as hyperlinks. <p>
+                    
+                    <p>Hyperlinks allow visitors to navigate between Web sites by clicking on words, phrases, and images. Thus you can create hyperlinks using text or images available on your any web page.</p>
+                    
+                    <p>In this tutorial you will learn how to create text links between the different pages of your site, links within pages of your sites, and how to link to other sites ( or external sites).<p>
+
+                    <p><b>Linking Documents - The &lt;a&gt; Element:</b></p>
+                    
+                    <p>A link is specified using the &lt;a&gt; element. This element is called anchor tag as well. Anything between the opening &lt;a&gt; tag and the closing &lt;/a&gt; tag becomes part of the link and a user can click that part to reach to the linked document.</p>
+
+                    <p>Following is the simple syntax to use this tag.</p>
+                    
+                    <table class="reference" width="100%">
+                    <tr><td><pre>
+                    &lt;a href="Document URL" attr_name="attr_value"...more attributes/&gt;
+                    </pre></td></tr>
+                    </table>
+                    
+                    <p><b>Anchor Attributes:</b></p>
+
+                    <p>Following are most frequently used attributes for &lt;a&gt; tag.</p>
+
+                    <ul>
+                    <li> <b>href:</b> specifies the URL of the target of a hyperlink. Its value is any valid document URL, absolute or relative, including a fragment identifier or a JavaScript code fragment.</li>
+                    <li> <b>target:</b> specify where to display the contents of a selected hyperlink. If set to "_blank" then a new window will be opened to display the loaded page, if set to "_top" or "_parent" then same window will be used to display the loaded document, if set to "_self" then loads the new page in current window. By default its "_self".</li>
+                    <li> <b>name & id:</b> attributes places a label within a document. When that label is used in a link to that document, it is the equivalent of telling the browser to goto that label.</li>
+                    <li> <b>event:</b> attributes like onClick, onMouseOver etc. are used to trigger any Javascript ot VBscript code.</li>
+                    <li> <b>title:</b> attribute lets you specify a title for the document to which you are linking. The value of the attribute is any string, enclosed in quotation marks. The browser might use it when displaying the link, perhaps flashing the title when the mouse passes over the link.</li>
+                    <li> <b>accesskey:</b> attribute attribute provides a keyboard shortcut that can be used to activate a link. For example, you could make the T key an access key so that when the user presses either the Alt or Ctrl key on his keyboard (depending on his operating system) along with the T key, the link gets activated.</li>
+                    </ul>
+                    
+                    <p><b>A Simple Example:</b></p>
+
+                    <table class="reference" width="100%">
+                    <tr><td><pre>
+                    &lt;a href="http://www.fundasmadeeasy.com/" target="_blank" >FUNDAS MADE EASY &lt;/a&gt; |
+                    &lt;a href="http://www.google.com/" target="_self" >GOOGLE &lt;/a&gt; |
+                    &lt;a href="http://www.easysolotioncrm.com/" target="_top" >EASY SOLUTION CRM &lt;/a&gt;
+                    </pre></td></tr>
+                    </table>
+                    
+                    <p><b>This will produce following result, Click and come back to proceed with rest of the tutorial:</b></p>
+                    
+                    <table class="reference" width="100%">
+                    <tr><td><pre>
+                    <a href="http://www.fundasmadeeasy.com/" target="_blank" >FUNDAS MADE EASY</a> | <a href="http://www.google.com/" target="_self" >GOOGLE</a> | <a href="http://www.easysolotioncrm.com/" target="_top" >EASY SOLUTION CRM</a>
+                    </pre></td></tr>
+                    </table>
+                    
+                    <p><b>Base Path for Links:</b></p>
+                    
+                    <p>It is not required to give a complete URL for every link. You can get rid of it if you will use <base> tag in your header. This tag is used to give a base path for all the links. So your browser will concatenate given relative path to this base path and will make a complete URL.</p>
+                    
+                    <p>For example we have used following base tag in all the pages at fundasmadeeasy.com:</p>
+                    
+                    <table class="reference" width="100%">
+                    <tr><td><pre>
+                    &lt;head&gt;
+                    &lt;base href="http://www.fundasmadeeasy.com/"&gt;
+                    &lt;/head&gt;
+                    </pre></td></tr>
+                    </table>
+                    
+                    <p>So now if you will use <b>&lt;a href="/html/index.htm &lt;/a&gt;"</b> then it will be considered as <br />
+                    <b>&lt;a href="http://www.fundasmadeeasy.com/html/HTMLDefault.aspx" &lt;/a&gt. </b><p>
+
+                    <p><b>Linking to a Page Section:</b></p>
+                    
+                    <p>You can create a link to a particular section of a page by using name attribute. Here we will create three links with-in this page itself.</p>
+                    
+                    <p>First create a link to reach to the top of this page. Here is the code we have used for the title heading <I> HTML Text </I> Links</p>
+                    
+                    <table class="reference" width="100%">
+                    <tr><td><pre>
+                    &lt;h1&gt;
+                    HTML Text Links &lt;a name="top"&gt; &lt;/a&gt;
+                    &lt;/h1&gt;
+                    </pre></td></tr>
+                    </table>
+
+                    <p>Now you have a place where you can reach. To reach to this place use the following code with-in this document anywhere:<p>
+                    
+                    <table class="reference" width="100%">
+                    <tr><td><pre>
+                    &lt;a href="/html/htmlhyperlinks.html"&gt;Go to the Top &lt;/a&gt;
+                    </pre></td></tr>
+                    </table>
+                    
+                    <p>This will produce following link and you try using this link to reach to the top of this page:</p>
+                    
+                    <table class="reference" width="100%">
+                    <tr><td><pre>
+                    <a href="/html/htmlhyperlinks.htm#top">Go to the Top</a>
+                    </pre></td></tr>
+                    </table>
+                    
+                    <p><b>NOTE:</b> Here we are using relative path. You can give complete URL and then # and then link name eg. http://www.fundasmadeeasy.com/html/HTMLHyperlinks.aspx#top</p>
+
+                    <p>You can use this type of URL in any other page to reach directly to a particular section.</p>
+
+                    <p><b>Setting Link Colors:</b></p>
+                    
+                    <p>You can set colors of your links, active links and visited links using link, alink and vlink attributes of &lt;body&gt; tag. But it is recommended to use CSS to set colors of links, visited links and active links.</p>
+                    
+                    <p>Following is the example</p>
+                    
+                    <table class="reference" width="100%">
+                    <tr><td>
+                    <pre>
+                    a:link 	{color:#900B09; background-color:transparent}
+                    a:visited 	{color:#900B09; background-color:transparent}
+                    a:active 	{color:#FF0000; background-color:transparent}
+                    a:hover 	{color:#FF0000; background-color:transparent}
+                    </pre>
+                    </td></tr>
+                    </table>
+
+                    <p>You can refer to Style Sheet Tutorial for a complete understanding on CSS.
+                    Otherwise you can use &lt; body &gt; tag to set link colors. Here is the syntax.</p>
+
+                    <table class="reference" width="100%">
+                    <tr><td><pre>
+                    &lt;body alink="#FF0000" link="#900B09" vlink="#900B09"&gt;
+                     ....... 
+                    &lt;/body&gt;
+                    </pre></td></tr>
+                    </table>
+
+                    <br /><br />
+                                                       
+            </div>  <!-- closing runtext15 -->
+
+            <div class="topic">
+            <div class="Previous"><a class="topic" href="#">« Previous Chapter</a></div>
+            <div class="movenext"><a class="topic" href="HTML.aspx">Next Chapter » Update SQL</a></div>
+            </div>
+
+        <%
+		    //Bottom Middle 2 AD's    
+            Response.Write(objSQLLeftMenu.BottomMiddle2ADs());
+		%>			
+		</div> <!-- Closing Div for main -->
+		
+		<div id="rightTutLinks">
+        <%
+            //Right Most 3 AD's
+            Response.Write(objSQLLeftMenu.RightMost3Boxes());
+        %>
+		
+        <%
+            //Flying in the Sky AD in the Middle of the webpage
+            Response.Write(objSQLLeftMenu.MiddleWideSkyAD());
+        %>
+
+		</div> <!-- Closing div rightTutLinks -->
+
+		<div style="clear:both;"></div>
+
+		<hr />
+		<div id="footer">
+			<br>
+                
+			<%
+                //If decide to put any footer Links use this Method	 	    
+                Response.Write(objSQLFundasCommon.FundaFooterCode());
+		    %>			
+            
+			<%
+                //For Footer Text HTML
+                Response.Write(objSQLFundasCommon.FooterTextCode());
+                objSQLFundasCommon.DisposeObject(); objSQLFundasCommon = null; 	    
+		     %>							
+		</div> 
+	</div> <!-- Closing div page -->
+</div> <!-- Closing div top -->
+
+</form>
+</body>
+</html>

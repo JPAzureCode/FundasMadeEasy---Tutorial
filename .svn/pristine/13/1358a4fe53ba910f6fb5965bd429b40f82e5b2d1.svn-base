@@ -1,0 +1,12 @@
+﻿<!DOCTYPE html>
+<html>
+<body>
+
+<p>First Paragraph</p> 
+<p align="left">Second Paragraph</p>
+<p align="center">Third Paragraph</p>
+<p align="right">Third Paragraph</p>
+<p>This is the first sentence.<br> This is the second sentence.</p>
+
+</body>
+</html>

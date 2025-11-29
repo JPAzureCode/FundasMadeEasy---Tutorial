@@ -1,0 +1,290 @@
+﻿<%@ Page Language="C#" AutoEventWireup="true" CodeFile="HTMLImages.aspx.cs" Inherits="HTML_HTMLImages" %>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html style="height: 100%;" lang="en-US">
+<head> 
+    <meta http-equiv="content-type" content="text/html; charset=windows-1252">
+
+    <%
+            clsHTMLFundasMenu objHTMLFUndasMeta = new clsHTMLFundasMenu();
+                
+            //Left Menu
+            Response.Write(objHTMLFUndasMeta.SQLHTMLMetaTags());
+            objHTMLFUndasMeta = null;    
+    %>
+
+    <title> HTML Tutorial - HTML Images  </title>
+    <!-- Main -->
+    <link rel="stylesheet" type="text/css" href="../javascript/mainstyle.css">
+    <link href="../Styles/Site.css" rel="stylesheet" type="text/css" />
+</head>
+<!-- body -->
+
+<body style="position: relative; min-height: 100%; top: 0px;">
+
+<form id="form1" runat="server">
+
+<div id="top">
+	<%
+        //Top Banner Image     
+        clsSQLFundasCommon objSQLFundasCommon = new clsSQLFundasCommon();   
+        Response.Write(objSQLFundasCommon.FundasTopBanner());        
+	%>
+	
+    <% 
+        //Top Bar Immediately after the Top Banner
+        clsSQLFundasMenu objSQLLeftMenu = new clsSQLFundasMenu();
+        Response.Write(objSQLLeftMenu.GetTopMenu());
+    %>
+	
+	<div id="page">
+		<!-- Ads -->
+		<%
+		    //Top Middle Row 3 AD's    
+            Response.Write(objSQLLeftMenu.TopMiddle3ADs());
+		%>
+
+        <%-- Required piece of html related to Alignment --%>
+		<div style="clear:both;"></div>
+		
+		<div id="leftTutLinks">
+            <%
+                clsHTMLFundasMenu objHTMLFUndasMenu = new clsHTMLFundasMenu();
+                
+                //Left Menu
+                Response.Write(objHTMLFUndasMenu.GetHTMLTutorialLeftMenu("HTMLImages.aspx"));
+                objHTMLFUndasMenu = null;
+            %>
+		</div>  <!-- Closing div leftTutLinks -->
+
+		<div id="main">			
+            <h1 class="mainheading">Learn HTML <span class="style_h1"> - HTML Images </span></h1><br />
+            <!-- Error message from other pages -->
+
+            <br />
+            <div class="topic">
+            <div class="Previous"><a class="topic" href="#">« Previous Chapter</a></div>
+            <div class="movenext"><a class="topic" href="#">Next Chapter » Update SQL</a></div>
+            </div>
+
+            <h2 class="subheading">HTML Tutorial - HTML Images </h2>
+
+            <br />
+            <div class="runtext15">
+
+        
+                <p>Images are very important to beautify as well as to depicts many concepts on your web page. Its is true that one single image is worth than thuasands of words. So as a Web Developer you should have clear understanding on how to use images in your web pages.<p>
+
+                <b>Insert Image - The &lt;img&gt; Element:</b></p>
+
+                <p>You will insert any image in your web page by using &lt;img&gt; tag. Following is the simple syntax to use this tag.<p>
+
+                <table class="reference" width="100%">
+                <tr><td><pre>
+                &lt;img src="image URL" attr_name="attr_value"...more attributes /&gt;
+                </pre></td></tr>
+                </table>
+
+                <p><b>Image Attributes:</b></p>
+
+                <p>Following are most frequently used attributes for <img> tag.</p>
+
+                <ul>
+                <li> <b>width:</b> sets width of the image. This will have a value like 10 or 20%etc. </li>
+                <li> <b>height:</b> sets height of the image. This will have a value like 10 or 20% etc. </li>
+                <li> <b>border:</b> sets a border around the image. This will have a value like 1 or 2 etc. </li>
+                <li> <b>src:</b> specifies URL of the image file. </li>
+                <li> <b>alt:</b> this is an alternate text which will be displayed if image is missing. </li>
+                <li> <b>align:</b> this sets horizontal alignment of the image and takes value either left, right or center. </li>
+                <li> <b>valign:</b> this sets vertical alignment of the image and takes value either top, bottom or center. </li>
+                <li> <b>hspace:</b> horizontal space around the image. This will have a value like 10 or 20%etc. </li>
+                <li> <b>vspace:</b> vertical space around the image. This will have a value like 10 or 20%etc. </li>
+                <li> <b>name:</b> name of the image with in the document. </li>
+                <li> <b>id:</b> id of the image with in the document. </li>
+                <li> <b>style:</b> this will be used if you are using CSS. </li>
+                <li> <b>title:</b> specifies a text title. The browser, perhaps flashing the title when the mouse passes over the link. </li>
+                <li> <b>ismap and usemap:</b> These attributes for the <img> tag tell the browser that the image is a special mouse-selectable visual map of one or more hyperlinks, commonly known as an image map. </li>
+                </ul>
+
+                <p><b>A Simple Example:</b></p>
+
+                <table class="reference" width="100%">
+                <tr><td><pre>
+                &lt;img src="AD Images/haveaniceday.jpg" alt="Have a nice day" /&gt;
+
+                </pre></td></tr>
+                </table>
+
+                <p><b>This will display following result:</b></p>
+
+                <table class="reference" width="100%">
+                <tr><td><pre>
+                <img src="AD Images/haveaniceday.jpg" alt="Have a nice day" width="100" height="100" />
+
+                </pre></td></tr>
+                </table>
+
+                <p><b>Image Attributes - width, height, title, border and align:</b></p>
+
+                <p>Now let us try to set some more attributes:</p>
+
+                <table class="reference" width="100%">
+                <tr><td><pre>
+                &lt;img src="AD Images/haveaniceday.jpg" alt="Have a nice day" width="100" height="100"
+                border="2" align="right" title="Have a nice day" /&gt;
+                </pre></td></tr>
+                </table>
+
+                <p>This will produce following result:</p>
+
+                <table class="reference" width="100%">
+                <tr><td><pre>
+                <img src="AD Images/haveaniceday.jpg" alt="Have a nice day" width="100" height="100"
+                border="2" align="right" title="Have a nice day" />
+                </pre></td></tr>
+                </table>
+
+                <p>Remember that all the images will have a border by default. In our examples its not showing because our global style sheet has set img {border:0px;} which means that no border will be displayed till it is mentioned explicitly.</p>
+
+                <p>You can remove an image border by setting border="0" or through CSS by setting img {border:0px;}.</p>
+
+                <p><b>Wrapping text around images:</b></p>
+
+                <p><b>Example 1:</b></p>
+
+                <table class="reference" width="100%">
+                <tr><td><pre>
+                &lt;p&gt;
+                This is the first paragraph that appears above the paragraph with the image!
+                &lt;/p&gt;
+
+                &lt;p&gt;
+                &lt;img src="AD Images/haveaniceday.jpg" width="75" height="75" alt="HTML 
+                Tutorial" align="right"&gt;
+
+                The image will appear along the right hand side of the paragraph. As you can
+                see this is very nice for adding a little eye candy that relates to the 
+                specified paragraph.&lt;/p&gt;
+
+                &lt;p&gt;The left and right image-alignment values tell the browser to place
+                an image against the left or right margin, respectively, of the current text
+                flow. The browser then renders subsequent document content in the remaining
+                portion of the flow adjacent to the image. The net result is that the document
+                content following the image gets wrapped around the image. &lt;/p&gt;
+                </pre></td></tr>
+                </table>
+
+                <p>This will produce following result:</p>
+
+                <table class="reference" width="100%">
+                <tr><td>
+                <pre>
+                <p>This is the first paragraph that appears above the paragraph with the image!</p>
+
+                <p><img src="AD Images/haveaniceday.jpg" width="75" height="75" alt="Have a nice day" align="right"  />
+                The image will appear along the right hand side of the paragraph. As you can see this is very nice for
+                adding a little eye candy that relates to the specified paragraph.</p>
+
+                <p>The left and right image-alignment values tell the browser to place an image against the left or right margin,
+                respectively, of the current text flow. The browser then renders subsequent document content in the remaining
+                portion of the flow adjacent to the image. The net result is that the document content following the image gets
+                wrapped around the image. </p>
+                </pre>
+                </td></tr>
+                </table>
+
+                <p><b>Example 2:</b></p>
+
+                <table class="reference" width="100%">
+                <tr><td><pre>
+                &lt;p&gt;
+                This is the first paragraph that appears above the paragraph with the image!
+                &lt;/p&gt;
+
+                &lt;p&gt;
+                &lt;img src="AD Images/haveaniceday.jpg" vspace="10" hspace="15" width="75"
+                height="75" alt="Have a nice day" align="right"&gt;
+
+                The image will appear along the right hand side of the paragraph. As you can
+                see this is very nice for adding a little eye candy that relates to the 
+                specified paragraph.&lt;/p&gt;
+
+                &lt;p&gt;The left and right image-alignment values tell the browser to place
+                an image against the left or right margin, respectively, of the current text
+                flow. The browser then renders subsequent document content in the remaining
+                portion of the flow adjacent to the image. The net result is that the document
+                content following the image gets wrapped around the image. &lt;/p&gt;
+                </pre></td></tr>
+                </table>
+
+                <p>This will produce following result:</p>
+
+                <table class="reference" width="100%">
+                <tr><td><pre>
+                <p>This is the first paragraph that appears above the paragraph with the image!</p>
+
+                <p><img src="AD Images/haveaniceday.jpg" vspace="10" hspace="15" width="75" height="75" 
+                alt="Have a nice day" align="right"  />
+
+                The image will appear along the right hand side of the paragraph. As you can see this is very 
+                nice for adding a little eye candy that relates to the specified paragraph.</p>
+
+                <p>The left and right image-alignment values tell the browser to place an image against the left or right margin,
+                respectively, of the current text flow. The browser then renders subsequent document content in the remaining
+                portion of the flow adjacent to the image. The net result is that the document content following the image gets
+                wrapped around the image. </p>
+                </pre></td></tr>
+                </table>
+
+                <br /><br />
+
+               
+            </div>  <!-- closing runtext15 -->
+
+            <div class="topic">
+            <div class="Previous"><a class="topic" href="#">« Previous Chapter</a></div>
+            <div class="movenext"><a class="topic" href="HTML.aspx">Next Chapter » Update SQL</a></div>
+            </div>
+
+        <%
+		    //Bottom Middle 2 AD's    
+            Response.Write(objSQLLeftMenu.BottomMiddle2ADs());
+		%>			
+		</div> <!-- Closing Div for main -->
+		
+		<div id="rightTutLinks">
+        <%
+            //Right Most 3 AD's
+            Response.Write(objSQLLeftMenu.RightMost3Boxes());
+        %>
+		
+        <%
+            //Flying in the Sky AD in the Middle of the webpage
+            Response.Write(objSQLLeftMenu.MiddleWideSkyAD());
+        %>
+
+		</div> <!-- Closing div rightTutLinks -->
+
+		<div style="clear:both;"></div>
+
+		<hr />
+		<div id="footer">
+			<br>
+                
+			<%
+                //If decide to put any footer Links use this Method	 	    
+                Response.Write(objSQLFundasCommon.FundaFooterCode());
+		    %>			
+            
+			<%
+                //For Footer Text HTML
+                Response.Write(objSQLFundasCommon.FooterTextCode());
+                objSQLFundasCommon.DisposeObject(); objSQLFundasCommon = null; 	    
+		     %>							
+		</div> 
+	</div> <!-- Closing div page -->
+</div> <!-- Closing div top -->
+
+</form>
+</body>
+</html>

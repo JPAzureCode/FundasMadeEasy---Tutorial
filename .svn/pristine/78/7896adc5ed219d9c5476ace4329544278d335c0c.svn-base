@@ -1,0 +1,12 @@
+﻿<!DOCTYPE html>
+<html>
+<body>
+
+<iframe src="IframeDemo.html" name="iframe_Home"></iframe>
+
+<p><a href="http://www.FundasMadeEasy.com" target="iframe_Home">FundasMadeEasy.com</a></p>
+
+<p>Click the above link to load the webpage in the Iframe.</p>
+
+</body>
+</html>

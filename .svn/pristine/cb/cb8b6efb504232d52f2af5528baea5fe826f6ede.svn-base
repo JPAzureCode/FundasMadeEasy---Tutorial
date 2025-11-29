@@ -1,0 +1,179 @@
+<%@ Page Language="C#" AutoEventWireup="true" CodeFile="HTMLPage.aspx.cs" Inherits="HTML_HTMLPage" %>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html style="height: 100%;" lang="en-US">
+<head> 
+    <meta http-equiv="content-type" content="text/html; charset=windows-1252">
+
+    <%
+        clsSQLFundasCommon objSQLFundasCommon = new clsSQLFundasCommon();
+        Response.Write(objSQLFundasCommon.SQLMetaTags());
+    %>
+
+    <title> HTML Tutorial - HTML Page </title>
+    <!-- Main -->
+    <link rel="stylesheet" type="text/css" href="../javascript/mainstyle.css">
+    <link href="../Styles/Site.css" rel="stylesheet" type="text/css" />
+</head>
+<!-- body -->
+
+<body style="position: relative; min-height: 100%; top: 0px;">
+
+<form id="form1" runat="server">
+
+<div id="top">
+	<%
+        //Top Banner Image     
+        clsSQLFundasCommon objSQLFundasCommon = new clsSQLFundasCommon();   
+        Response.Write(objSQLFundasCommon.FundasTopBanner());        
+	%>
+	
+    <% 
+        //Top Bar Immediately after the Top Banner
+        clsSQLFundasMenu objSQLLeftMenu = new clsSQLFundasMenu();
+        Response.Write(objSQLLeftMenu.GetTopMenu());
+    %>
+	
+	<div id="page">
+		<!-- Ads -->
+		<%
+		    //Top Middle Row 3 AD's    
+            Response.Write(objSQLLeftMenu.TopMiddle3ADs());
+		%>
+
+        <%-- Required piece of html related to Alignment --%>
+		<div style="clear:both;"></div>
+		
+		<div id="leftTutLinks">
+            <%
+                clsHTMLFundasMenu objHTMLFUndasMenu = new clsHTMLFundasMenu();
+                
+                //Left Menu
+                Response.Write(objHTMLFUndasMenu.GetHTMLTutorialLeftMenu("HTMLPage.aspx"));
+                objHTMLFUndasMenu = null;
+            %>
+		</div>  <!-- Closing div leftTutLinks -->
+
+		<div id="main">			
+            <h1 class="mainheading">Creating <span class="style_h1"> - HTML Document</span></h1><br />
+            <!-- Error message from other pages -->
+
+            <br />
+            <div class="topic">
+            <div class="Previous"><a class="topic" href="#">« Previous Chapter</a></div>
+            <div class="movenext"><a class="topic" href="#">Next Chapter » Update SQL</a></div>
+            </div>
+
+            <h2 class="subheading">HTML Tutorial - Creating HTML Document</h2>
+
+            <br />
+            <div class="runtext15">
+            <p>
+            Creating an HTML document is easy. To begin coding HTML you need only two things: a simple-text editor and a web browser. Notepad is the most basic of simple-text editors and you will probably code a fair amount of HTML with it.
+            </p>
+            <p>Here are the simple steps to create a baisc HTML document:</p>
+
+                <ul>
+                    <li>Open Notepad or another text editor.</li>
+                    <li> At the top of the page type <b>&lt;html&gt;</b>.</li>
+                    <li> On the next line, indent five spaces and now add the opening header tag: <b>&lt;head&gt;</b>.</li>
+                    <li> On the next line, indent ten spaces and type <b>&lt;title&gt;</b> <b>&lt;/title&gt;</b>.</li>
+                    <li> Go to the next line, indent five spaces from the margin and insert the closing header tag: <b>&lt;/head&gt;</b>.</li>
+                    <li> Five spaces in from the margin on the next line, type <b>&lt;body&gt;</b>.</li>
+                    <li> Now drop down another line and type the closing tag right below its mate: <b>&lt;/body&gt;</b>.</li>
+                    <li> Finally, go to the next line and type <b>&lt;/html&gt;</b>.</li>
+                    <li> In the File menu, choose Save As.</li>
+                    <li> In the Save as Type option box, choose All Files.</li>
+                    <li> Name the file template.htm or .html</li>
+                    <li> Click Save.</li>
+                </ul>
+
+                <p>You have basic HTML document now, to see some result put the following code in title and body tags.</p>
+
+                <table class="reference" width="100%">
+                <tr><td><pre>
+                &lt;html&gt;
+                &lt;head&gt;
+                &lt;title&gt;This is document title&lt;/title&gt;
+                &lt;/head&gt; 
+                &lt;body&gt;
+                &lt;h1&gt; This is a heading &lt;/h1&gt;
+                &lt;p&gt;  Document description goes here.....&lt;/p&gt;
+                &lt;/body&gt; 
+                &lt;/html&gt;
+                </pre></td></tr>
+                </table>
+
+                <p>
+                Now you have created one HTML page and you can use a Web Browser to open this HTML file to see the result. Hope you understood that Web Pages are nothing but they are simple HTML files with some content which can be rendered using Web Browsers.
+                </p>
+
+                <p>
+                Here &lt;html&gt;, &lt;head&gt;,...&lt;p&gt;, &lt;h1&gt; etc. are called HTML tags. HTML tags are building blocks of an HTML document nd we will learn all the HTML tags in subsequent chapters.
+                </p>
+
+                <p>
+                <b>NOTE:</b> One HTML file can have extension as .htm or .html. So you can use either of them based on your comfort.
+                </p>
+                <p>
+                HTML Document Structure: </p>
+                <p>
+                An HTML document starts and ends with &lt;html&gt; and &lt;/html&gt; tags. These tags tell the browser that the entire document is composed in HTML. Inside these two tags, the document is split into two sections:
+                 </p>
+
+                <ul>
+                <li> The &lt;head&gt;...&lt;/head&gt; elements, which contain information about the document such as title of the document, author of the document etc. Information inside this tag does not display outside.</li>
+                <li> The &lt;body&gt;...&lt;/body&gt; elements, which contain the real content of the document that you see on your screen.</li>
+                </ul>
+                
+                <br /><br />            
+               
+            </div>  <!-- closing runtext15 -->
+
+            <div class="topic">
+            <div class="Previous"><a class="topic" href="#">« Previous Chapter</a></div>
+            <div class="movenext"><a class="topic" href="SQLExampleUpdate.aspx">Next Chapter » Update SQL</a></div>
+            </div>
+
+        <%
+		    //Bottom Middle 2 AD's    
+            Response.Write(objSQLLeftMenu.BottomMiddle2ADs());
+		%>			
+		</div> <!-- Closing Div for main -->
+		
+		<div id="rightTutLinks">
+        <%
+            //Right Most 3 AD's
+            Response.Write(objSQLLeftMenu.RightMost3Boxes());
+        %>
+		
+        <%
+            //Flying in the Sky AD in the Middle of the webpage
+            Response.Write(objSQLLeftMenu.MiddleWideSkyAD());
+        %>
+
+		</div> <!-- Closing div rightTutLinks -->
+
+		<div style="clear:both;"></div>
+
+		<hr />
+		<div id="footer">
+			<br>
+                
+			<%
+                //If decide to put any footer Links use this Method	 	    
+                Response.Write(objSQLFundasCommon.FundaFooterCode());
+		    %>			
+            
+			<%
+                //For Footer Text HTML
+                Response.Write(objSQLFundasCommon.FooterTextCode());
+                objSQLFundasCommon.DisposeObject(); objSQLFundasCommon = null; 	    
+		     %>							
+		</div> 
+	</div> <!-- Closing div page -->
+</div> <!-- Closing div top -->
+
+</form>
+</body>
+</html>

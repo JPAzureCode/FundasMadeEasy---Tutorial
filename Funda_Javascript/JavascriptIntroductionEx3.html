@@ -1,0 +1,27 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+<script type="text/javascript">
+
+function ChangeText1() {
+div1.innerHTML = "<h3>Hovering the Image</h3>";
+}
+function ChangeText2() {
+div1.innerHTML = "<h3>Move Your Mouse over the Image</h3>";
+}
+
+</script>
+</head>
+<body>
+
+<img src="FundaLogo.jpg" border="1" 
+onmouseover= "ChangeText1()" 
+onmouseout="ChangeText2()" />
+
+<div id="div1" style="color:Green">
+<h3>Move Your Mouse over the Image</h3>
+</div>
+<br />
+
+</body>
+</html>

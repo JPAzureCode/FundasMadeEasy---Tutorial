@@ -1,0 +1,226 @@
+<%@ Page Language="C#" AutoEventWireup="true" CodeFile="HTMLAttributes.aspx.cs" Inherits="HTML_HTMLAttributes" %>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html style="height: 100%;" lang="en-US">
+<head> 
+    <meta http-equiv="content-type" content="text/html; charset=windows-1252">
+
+    <%
+            clsHTMLFundasMenu objHTMLFUndasMeta = new clsHTMLFundasMenu();
+                
+            //Left Menu
+            Response.Write(objHTMLFUndasMeta.SQLHTMLMetaTags());
+            objHTMLFUndasMeta = null;    
+    %>
+
+    <title> HTML Tutorial - HTML Attributes </title>
+    <!-- Main -->
+    <link rel="stylesheet" type="text/css" href="../javascript/mainstyle.css">
+    <link href="../Styles/Site.css" rel="stylesheet" type="text/css" />
+</head>
+<!-- body -->
+
+<body style="position: relative; min-height: 100%; top: 0px;">
+
+<form id="form1" runat="server">
+
+<div id="top">
+	<%
+        //Top Banner Image     
+        clsSQLFundasCommon objSQLFundasCommon = new clsSQLFundasCommon();   
+        Response.Write(objSQLFundasCommon.FundasTopBanner());        
+	%>
+	
+    <% 
+        //Top Bar Immediately after the Top Banner
+        clsSQLFundasMenu objSQLLeftMenu = new clsSQLFundasMenu();
+        Response.Write(objSQLLeftMenu.GetTopMenu());
+    %>
+	
+	<div id="page">
+		<!-- Ads -->
+		<%
+		    //Top Middle Row 3 AD's    
+            Response.Write(objSQLLeftMenu.TopMiddle3ADs());
+		%>
+
+        <%-- Required piece of html related to Alignment --%>
+		<div style="clear:both;"></div>
+		
+		<div id="leftTutLinks">
+            <%
+                clsHTMLFundasMenu objHTMLFUndasMenu = new clsHTMLFundasMenu();
+                
+                //Left Menu
+                Response.Write(objHTMLFUndasMenu.GetHTMLTutorialLeftMenu("HTMLAttributes.aspx"));
+                objHTMLFUndasMenu = null;
+            %>
+		</div>  <!-- Closing div leftTutLinks -->
+
+		<div id="main">			
+            <h1 class="mainheading">Learn HTML <span class="style_h1"> - Attributes </span></h1><br />
+            <!-- Error message from other pages -->
+
+            <br />
+            <div class="topic">
+            <div class="Previous"><a class="topic" href="#">« Previous Chapter</a></div>
+            <div class="movenext"><a class="topic" href="#">Next Chapter » Update SQL</a></div>
+            </div>
+
+            <h2 class="subheading">HTML Tutorial - HTML Attributes</h2>
+
+            <br />
+            <div class="runtext15">
+    
+
+<p>Attributes are another important part of HTML markup. An attribute is used to define the characteristics of an element and is placed inside the element's opening tag. All attributes are made up of two parts: a name and a value:</p>
+
+<ul>
+<li> The name is the property you want to set. For example, the &lt;font&gt; element in the example carries an attribute whose name is face, which you can use to indicate which typeface you want the text to appear in.</li>
+<li> The value is what you want the value of the property to be. The first example was supposed to use the Arial typeface, so the value of the face attribute is Arial.</li>
+</ul>
+
+<p>The value of the attribute should be put in double quotation marks, and is separated from the name by the equals sign. You can see that a color for the text has been specified as well as the typeface in this &lt;font&gt; element:</p>
+
+<table class="reference" width="100%">
+<tr><td><pre>
+&lt;font face="arial" color="#CC0000" /&gt; 
+</pre></td></tr>
+</table>
+
+<p>Many HTML tags have a unique set of their own attributes. These will be discussed as each tag is introduced throughout the tutorial. Right now we want to focus on a set of generic attributes that can be used with just about every HTML Tag in existence.</p>
+
+<p><b>Core Attributes:</b></p>
+
+<p>The four core attributes that can be used on the majority of HTML elements (although not all) are:</p>
+
+<ul>
+<li> id </li>
+<li> title </li>
+<li> class </li>
+<li> style </li>
+</ul>
+
+<p><b>The id Attribute:</b></p>
+
+<p>The <b>id</b> attribute can be used to uniquely identify any element within a page ( or style sheet ). There are two primary reasons that you might want to use an id attribute on an element:</p>
+
+<ul>
+<li> If an element carries an id attribute as a unique identifier it is possible to identify just that element and its content.</li>
+<li> If you have two elements of the same name within a Web page (or style sheet), you can use the id attribute to distinguish between elements that have the same name.</li>
+</ul>
+
+<p>The id attribute could be used to distinguish between two paragraph elements, like so:</p>
+
+<table class="reference" width="100%">
+<tr><td><pre>
+&lt;p id="html"&gt; This para explains what is HTML &lt;/p&gt;
+&lt;p id="css"&gt; This para explains what is Casecading Style Sheet &lt;/p&gt; 
+</pre></td></tr>
+</table>
+
+<p>Note that there are some special rules for the value of the id attribute, it must:</p>
+<ul>
+<li> Begin with a letter (A.Z or a.z) and can then be followed by any number of letters, digits (0.9), hyphens, underscores, colons, and periods.</li>
+<li> Remain unique within that document; no two attributes may have the same value within that HTML document.</li>
+</ul>
+
+<p><b>The title Attribute:</b></p>
+
+<p>The <b>title</b> attribute gives a suggested title for the element. The syntax for the title attribute is similar as explained for id attribute:</p>
+
+<p>The behavior of this attribute will depend upon the element that carries it, although it is often displayed as a tooltip or while the element is loading.</p>
+
+<p><b> For example:</b></p>
+
+<table class="reference" width="100%">
+<tr><td><pre>
+&lt;h4 title="Hello HTML!"&gt; Titled Heading Tag Example &lt;/h4&gt;
+</pre></td></tr>
+</table>
+
+<p>Above code will generate following result:</p>
+
+<table class="reference" width="100%">
+<tr><td>
+ <p><b> Titled Heading Tag Example </b></p>
+</td></tr>
+</table>
+
+<p>Now try to bring your cursor over "Titled Heading Tag Example" and see the result.</p>
+
+<p><b> The class Attribute: </b></p>
+
+<p>The <b>class</b> attribute is used to associate an element with a style sheet, and specifies the class of element.</p>
+
+<p>The value of the attribute may also be a space-separated list of class names. For example:</p>
+
+<table class="reference" width="100%">
+<tr><td>
+ <p><b> class="className1 className2 className3" </b></p>
+</td></tr>
+</table>
+
+<p><b> The style Attribute: </b></p>
+
+<p>The <b>style</b> attribute allows you to specify CSS rules within the element. For example:</p>
+
+<table class="reference" width="100%">
+<tr><td><pre>
+&lt;p style="font-family:arial; color:#FF0000;">Some text...&lt;/p&gt;
+</pre></td></tr>
+</table>
+
+<br /><br />
+                
+
+               
+            </div>  <!-- closing runtext15 -->
+
+            <div class="topic">
+            <div class="Previous"><a class="topic" href="#">« Previous Chapter</a></div>
+            <div class="movenext"><a class="topic" href="SQLExampleUpdate.aspx">Next Chapter » Update SQL</a></div>
+            </div>
+
+        <%
+		    //Bottom Middle 2 AD's    
+            Response.Write(objSQLLeftMenu.BottomMiddle2ADs());
+		%>			
+		</div> <!-- Closing Div for main -->
+		
+		<div id="rightTutLinks">
+        <%
+            //Right Most 3 AD's
+            Response.Write(objSQLLeftMenu.RightMost3Boxes());
+        %>
+		
+        <%
+            //Flying in the Sky AD in the Middle of the webpage
+            Response.Write(objSQLLeftMenu.MiddleWideSkyAD());
+        %>
+
+		</div> <!-- Closing div rightTutLinks -->
+
+		<div style="clear:both;"></div>
+
+		<hr />
+		<div id="footer">
+			<br>
+                
+			<%
+                //If decide to put any footer Links use this Method	 	    
+                Response.Write(objSQLFundasCommon.FundaFooterCode());
+		    %>			
+            
+			<%
+                //For Footer Text HTML
+                Response.Write(objSQLFundasCommon.FooterTextCode());
+                objSQLFundasCommon.DisposeObject(); objSQLFundasCommon = null; 	    
+		     %>							
+		</div> 
+	</div> <!-- Closing div page -->
+</div> <!-- Closing div top -->
+
+</form>
+</body>
+</html>

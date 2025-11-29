@@ -1,0 +1,156 @@
+<%@ Page Language="C#" AutoEventWireup="true" CodeFile="Default.aspx.cs" Inherits="_Default" %>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html style="height: 100%;" lang="en-US">
+<head> 
+    <meta http-equiv="content-type" content="text/html; charset=windows-1252">
+    <meta name="alexaVerifyID" content="G_UO85JFHCVSjfIWDv-bOKJWM0c" />
+    <%
+        clsSQLFundasCommon objSQLFundasCommon = new clsSQLFundasCommon();
+        Response.Write(objSQLFundasCommon.SQLMetaTags());
+    %>
+
+    <title> SQL Tutorial with Interactive SQL</title>
+    <!-- Main -->
+    <link rel="stylesheet" type="text/css" href="javascript/mainstyle.css">
+    <link href="Styles/Site.css" rel="stylesheet" type="text/css" />
+</head>
+<!-- body -->
+
+<body style="position: relative; min-height: 100%; top: 0px;">
+
+<form id="form1" runat="server">
+
+<div id="top">
+	<%
+        clsSQLFundasCommon objSQLFundasCommon = new clsSQLFundasCommon();   
+        //Response.Write(objSQLFundasCommon.FundasTopBanner());        
+	%>
+	<!-- FundasMadeEasy Top Banner -->
+	<div id="topBanner" style="background-color:#D4D4CA;">
+		<a href="http://www.fundasmadeeasy.com">
+		<img src="FundaBanner/FundaBanner.jpg" style="border:0;margin-top:0px;" >
+		</a>
+	</div>
+
+    <% 
+        clsSQLFundasMenu objSQLLeftMenu = new clsSQLFundasMenu();
+        Response.Write(objSQLLeftMenu.GetTopMenu());
+    %>
+	
+	<div id="page">
+		<!-- Ads -->
+		<%
+		    //Top Middle Row 3 AD's    
+            Response.Write(objSQLLeftMenu.TopMiddle3ADs());
+		%>
+		<div style="clear:both;"></div>
+		
+		<div id="leftTutLinks">
+            <%
+                Response.Write(objSQLLeftMenu.SQLSimpleInterativeMenus("Default.aspx", ""));
+                //clsSQLFundasMenu objSQLLeftMenu = new clsSQLFundasMenu();
+                Response.Write(objSQLLeftMenu.SQLTutorialLeftMenu("Default.aspx"));
+            %>
+		</div>
+
+		<div id="main">			
+            <h1 class="mainheading">Learn From <span class="style_h1"> - Interactive SQL</span></h1><br />
+            <!-- Error message from other pages -->
+
+            <br />
+            <div class="topic">
+                <%-- <div class="Previous"><a class="topic" href="#">« Previous Chapter</a></div>--%>
+                <div class="movenext"><a class="topic" href="SQLInteractiveFundas/SQLExampleInsert.aspx">Next Chapter » Insert SQL</a></div>
+            </div>
+
+            <br /><br />
+
+            <div class="runtext15">
+
+                We roll out our Flag ship tutorial - Interactive SQL with other most commonly used tutorials soon to follow. 
+                Expect to see our tutorials on technologies such as HTML, CSS, Javascript, ASP.net, PHP etc shortly.
+                In <b>Interactive SQL</b>, <b>the query gets executed on the webpage itself and displays the result.</b> 
+                Any user can modify any of the Interactive SQL queries and view all the variations. <br /><br />
+
+                To sample Interactive SQL, click on any of the first four links under the Interactive SQL Section.
+                This opens up a webpage that shows how an Employee table can be used to add/ edit/ select /delete records.  <br /><br />
+
+                Here every user gets his own Employee table to work with. Each time you visit the website a new employee table is created exclusively and linked to you. 
+                How ever this table is destroyed when you close the web browser.  <br /><br />
+
+                Clicking on the next link <a href="http://www.fundasmadeeasy.com/SQLInteractiveFundas/ADSQL_SUBQUERYUsage.aspx"><b>"Learn Progrmmer Level SQL" </b></a>
+                 takes you to the actual Interactive SQL section that enables you to 
+                understand how sql plays an important role in database applications. Under this link, 
+                <b>We have three sections namely <a href="http://www.fundasmadeeasy.com/SQLInteractiveFundas/ADSQL_SUBQUERYUsage.aspx">"Advanced"</a>, 
+                <a href="http://www.fundasmadeeasy.com/SQLInteractiveFundas/JOINSUsageSQL.aspx">"Medium"</a> and
+                <a href="http://www.fundasmadeeasy.com/SQLInteractiveFundas/LearnerDashBoard.aspx">"Basic"</a></b>. 
+                As the name implies the Advanced section has complex queries that will help
+                a programmer while working on database applications. If you are new to SQL, it is advisable that you invest some time into "Basic" and "Medium"
+                Sections.  <br /><br />
+                
+                Usually any web or desktop application needs SQL to perform operations like save / update / delete and to retrieve data from the database. 
+                The SQL commands are common across all database applications. You can use the same syntax in almost all databases like SQL Server, Oracle or Mysql, 
+                except for minor variations. Here we are targeting TSQL of Microsoft SQL Server.
+                <br /><br />
+
+                In our tutorial you will learn how to perform database operations that will be used by the user inetrface. You can design your user interface 
+                in any technology such as ASP.net, ASP, PHP etc. All these user interfaces use HTML and server side code to perform database operations.  <br /><br />
+
+                 We aim to be different and provide industry standard help, that will make you visit our website repeatedly.  
+                 This website can be used even in your professional career as a quick reference.<br /><br />
+                
+                 
+                       
+<%--            <br />
+            
+        
+           <h2 class="subheading">SQL INSERT INTO Example</h2>
+                <br />
+                
+--%>
+               
+    </div>  <!-- closing runtext15 --> 
+
+    <div class="topic">
+   <%-- <div class="Previous"><a class="topic" href="#">« Previous Chapter</a></div>--%>
+    <div class="movenext"><a class="topic" href="SQLInteractiveFundas/SQLExampleInsert.aspx">Next Chapter » Insert SQL</a></div>
+    </div>
+
+        <%
+		    //Bottom Middle 2 AD's    
+            Response.Write(objSQLLeftMenu.BottomMiddle2ADs());
+		%>			
+		</div> <!-- Closing Div for main -->
+		
+		<div id="rightTutLinks">
+        <%
+            Response.Write(objSQLLeftMenu.RightMost3Boxes("LearnerID","HomePage"));
+        %>
+		
+        <%
+            Response.Write(objSQLLeftMenu.MiddleWideSkyAD());
+        %>
+
+		</div>
+		<div style="clear:both;"></div>
+		<hr />
+		<div id="footer">
+			<br>
+                
+			<%
+                Response.Write(objSQLFundasCommon.FundaFooterCode());
+		    %>			
+            
+			<%
+                //clsSQLFundasCommon objSQLFundasCommon = new clsSQLFundasCommon();
+                Response.Write(objSQLFundasCommon.FooterTextCode());
+                objSQLFundasCommon.DisposeObject(); objSQLFundasCommon = null; 	    
+		     %>							
+		</div> 
+	</div>
+</div>
+
+</form>
+</body>
+</html>

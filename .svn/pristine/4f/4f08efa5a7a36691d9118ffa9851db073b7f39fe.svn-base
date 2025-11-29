@@ -1,0 +1,11 @@
+﻿<!DOCTYPE html>
+<html>
+<body>
+
+<p><i>Text to show italic</i></p> 
+<p><b>Text to show bold</b></p> 
+<p><strong>Text to show strong</strong></p> 
+<p><em>Text to show emphasized</em></p> 
+<p><center>Text to show in the center</center></p> 
+</body>
+</html>

@@ -1,0 +1,239 @@
+﻿<%@ Page Language="C#" AutoEventWireup="true" CodeFile="HTMLFonts.aspx.cs" Inherits="HTML_HTMLFonts" %>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html style="height: 100%;" lang="en-US">
+<head> 
+    <meta http-equiv="content-type" content="text/html; charset=windows-1252">
+
+    <%
+            clsHTMLFundasMenu objHTMLFUndasMeta = new clsHTMLFundasMenu();
+                
+            //Left Menu
+            Response.Write(objHTMLFUndasMeta.SQLHTMLMetaTags());
+            objHTMLFUndasMeta = null;    
+    %>
+
+    <title> HTML Tutorial - HTML Fonts </title>
+    <!-- Main -->
+    <link rel="stylesheet" type="text/css" href="../javascript/mainstyle.css">
+    <link href="../Styles/Site.css" rel="stylesheet" type="text/css" />
+</head>
+<!-- body -->
+
+<body style="position: relative; min-height: 100%; top: 0px;">
+
+<form id="form1" runat="server">
+
+<div id="top">
+	<%
+        //Top Banner Image     
+        clsSQLFundasCommon objSQLFundasCommon = new clsSQLFundasCommon();   
+        Response.Write(objSQLFundasCommon.FundasTopBanner());        
+	%>
+	
+    <% 
+        //Top Bar Immediately after the Top Banner
+        clsSQLFundasMenu objSQLLeftMenu = new clsSQLFundasMenu();
+        Response.Write(objSQLLeftMenu.GetTopMenu());
+    %>
+	
+	<div id="page">
+		<!-- Ads -->
+		<%
+		    //Top Middle Row 3 AD's    
+            Response.Write(objSQLLeftMenu.TopMiddle3ADs());
+		%>
+
+        <%-- Required piece of html related to Alignment --%>
+		<div style="clear:both;"></div>
+		
+		<div id="leftTutLinks">
+            <%
+                clsHTMLFundasMenu objHTMLFUndasMenu = new clsHTMLFundasMenu();
+                
+                //Left Menu
+                Response.Write(objHTMLFUndasMenu.GetHTMLTutorialLeftMenu("HTMLFonts.aspx"));
+                objHTMLFUndasMenu = null;
+            %>
+		</div>  <!-- Closing div leftTutLinks -->
+
+		<div id="main">			
+            <h1 class="mainheading">Learn HTML <span class="style_h1"> - HTML Fonts </span></h1><br />
+            <!-- Error message from other pages -->
+
+            <br />
+            <div class="topic">
+            <div class="Previous"><a class="topic" href="#">« Previous Chapter</a></div>
+            <div class="movenext"><a class="topic" href="#">Next Chapter » Update SQL</a></div>
+            </div>
+
+            <h2 class="subheading">HTML Tutorial - HTML Fonts </h2>
+
+            <br />
+            <div class="runtext15">
+
+                <p>Font face and color depends entirely on the computer and browser that is being used to view your page. But the <font> tag is used to add style, size, and color to the text on your site. You can use a <basefont> tag to set all of your text to the same size, face, and color.</p>
+
+                <p>The font tag is having three attributes called size, color, and face to customize your fonts.</p>
+
+                <p>To change any of the font attributes at any time within your page, simply use the <font> tag. The text that follows will remain changed until you close with the </font> tag. You can change any or all of the font attributes at the one time, by including all the required changes within the one <font> tag.</p>
+
+                <p><b> NOTE: The font and basefont tags are deprecated and it is supposed to be removed in a future version of HTML. So it should not be used. Its is suggested to use css styles to manipulate your font. </b></p>
+
+                <p><b>Font Size:</b></p>
+
+                <p>You can set the size of your font with size attribute. The range of accepted values is from 1(smallest) to 7(largest). The default size of a font is 3.</p>
+
+                <p><b>Example:</b></p>
+
+                <table class="reference" width="100%">
+                <tr><td><pre>
+                &lt;font size="1"&gt;Font size="1"&lt;/font&gt;
+                &lt;font size="2"&gt;Font size="2"&lt;/font&gt;
+                &lt;font size="3"&gt;Font size="3"&lt;/font&gt;
+                &lt;font size="4"&gt;Font size="4"&lt;/font&gt;
+                &lt;font size="5"&gt;Font size="5"&lt;/font&gt;
+                &lt;font size="6"&gt;Font size="6"&lt;/font&gt;
+                &lt;font size="7"&gt;Font size="7"&lt;/font&gt;
+
+                </pre></td></tr>
+                </table>
+
+                <p><b>This will produce following result:</b></p>
+
+                <table class="reference" width="100%">
+                <tr><td><pre>
+                <font size="1">Font size="1"</font>
+                <font size="2">Font size="2"</font>
+                <font size="3">Font size="3"</font>
+                <font size="4">Font size="4"</font>
+                <font size="5">Font size="5"</font>
+                <font size="6">Font size="6"</font>
+                <font size="7">Font size="7"</font>
+
+                </pre></td></tr>
+                </table>
+
+                <p><b>SPECIFY THE RELATIVE FONT SIZE. &lt;font size="+n"&gt; or &lt;font size="-n"&gt;:</b></p>
+
+                <p>You can specify how many sizes larger or how many sizes smaller than the preset font size should be.</p>
+
+                <p><b>Example:</b></p>
+
+                <table class="reference" width="100%">
+                <tr><td><pre>
+                &lt;font size="-1"&gt;Font size="-1"&lt;/font&gt;
+                &lt;font size="+1"&gt;Font size="+1"&lt;/font&gt;
+                &lt;font size="+2"&gt;Font size="+2"&lt;/font&gt;
+                &lt;font size="+3"&gt;Font size="+3"&lt;/font&gt;
+                &lt;font size="+4"&gt;Font size="+4"&lt;/font&gt;
+
+                </pre></td></tr>
+                </table>
+
+                <p><b>This will produce following result:</b></p>
+
+                <table class="reference" width="100%">
+                <tr><td><pre>
+                <font size="-1">Font size="-1"</font>
+                <font size="+1">Font size="+1"</font>
+                <font size="+2">Font size="+2"</font>
+                <font size="+3">Font size="+3"</font>
+                <font size="+4">Font size="+4"</font>
+
+                </pre></td></tr>
+                </table>
+
+                <p><b>Font Face:</b></p>
+
+                <p>You can set any font you like using face attribute but be aware that if the user viewing the page doesn't have the font installed, they will not be able to see it. Instead they will default to Times New Roman of your font with size attribute. See below few examples on using different font face.</p>
+
+                <p><b>Example:</b></p>
+
+                <table class="reference" width="100%">
+                <tr><td><pre>
+                &lt;font face="Times New Roman" size="5"&gt;Times New Roman&lt;/font&gt;
+                &lt;font face="Verdana" size="5"&gt;Verdana&lt;/font&gt;
+                &lt;font face="Comic sans MS" size="5"&gt;Comic Sans MS&lt;/font&gt;
+                &lt;font face="WildWest" size="5"&gt;WildWest&lt;/font&gt;
+
+                </pre></td></tr>
+                </table>
+
+                <p><b>This will produce following result:</b></p>
+
+                <table class="reference" width="100%">
+                <tr><td><pre>
+                <font face="Times New Roman" size="5">Times New Roman</font>
+                <font face="Verdana" size="5">Verdana</font>
+                <font face="Comic sans MS" size="5">Comic Sans MS</font>
+                <font face="WildWest" size="5">WildWest</font>
+
+                </pre></td></tr>
+                </table>
+
+                <p><b>Specify alternate font faces:</b></p>
+
+                <p>A visitor will only be able to see your font if they have that font installed on their computer. So, it is possible to specify two or more font face alternatives by listing the font face names, separated by a comma.</p>
+
+                <p><b>Example:</b></p>
+
+                <table class="reference" width="100%">
+                <tr><td><pre>
+                &lt;font face="arial,helvetica" &lt;/font&gt;
+                &lt;font face="Lucida Calligraphy,Comic Sans MS,Lucida Console" &lt;/font&gt;
+                </pre></td></tr>
+                </table>
+
+                <p>When your page is loaded, their browser will display the first font face that it has available. If none of your selections are installed....then it will display the default font face Times New Roman.</p>
+                <br /><br />
+               
+            </div>  <!-- closing runtext15 -->
+
+            <div class="topic">
+            <div class="Previous"><a class="topic" href="#">« Previous Chapter</a></div>
+            <div class="movenext"><a class="topic" href="HTML.aspx">Next Chapter » Update SQL</a></div>
+            </div>
+
+        <%
+		    //Bottom Middle 2 AD's    
+            Response.Write(objSQLLeftMenu.BottomMiddle2ADs());
+		%>			
+		</div> <!-- Closing Div for main -->
+		
+		<div id="rightTutLinks">
+        <%
+            //Right Most 3 AD's
+            Response.Write(objSQLLeftMenu.RightMost3Boxes());
+        %>
+		
+        <%
+            //Flying in the Sky AD in the Middle of the webpage
+            Response.Write(objSQLLeftMenu.MiddleWideSkyAD());
+        %>
+
+		</div> <!-- Closing div rightTutLinks -->
+
+		<div style="clear:both;"></div>
+
+		<hr />
+		<div id="footer">
+			<br>
+                
+			<%
+                //If decide to put any footer Links use this Method	 	    
+                Response.Write(objSQLFundasCommon.FundaFooterCode());
+		    %>			
+            
+			<%
+                //For Footer Text HTML
+                Response.Write(objSQLFundasCommon.FooterTextCode());
+                objSQLFundasCommon.DisposeObject(); objSQLFundasCommon = null; 	    
+		     %>							
+		</div> 
+	</div> <!-- Closing div page -->
+</div> <!-- Closing div top -->
+
+</form>
+</body>
+</html>

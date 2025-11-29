@@ -1,0 +1,313 @@
+----------------------------------------------------------------------------
+To Show how Subquery can be used Instead of Inner Join
+
+select  bc.baloginid,sum(bc.amtofbinarycms) Total_comm, count(bc.baloginid) No_Tranc,
+(select baname from baprofileinfotbl where baloginid= bc.baloginid) Baname
+from binarycommission bc
+group by bc.baloginid
+
+---------------------------------------------------------------------------
+
+Select year (tbl.badateofbirth) Year,count(tbl.badateofbirth) Total,
+ sum(tbl.Male) MaleCount, sum(tbl.female) femaleCount
+from
+(Select badateofbirth, (case when basex = 'M' then 1 else 0 end) Male,
+(case when basex = 'F' then 1 else 0 end) Female
+From baprofileinfotbl) as tbl
+Group by year (tbl.badateofbirth)
+
+     total   male count    femalecount
+1944	1	1	0
+1945	1	1	0
+1950	4	1	3
+1952	1	1	0
+1954	1	1	0
+1956	1	0	1
+1958	1	1	0
+1960	4	2	2
+1961	5	3	2
+1962	9	9	0
+1963	4	1	3
+
+Select YEAR(tbl.DateOfBirth) as YearOfBirth, 
+(SUM(tbl.MaleCount) + SUM(tbl.FemaleCount)) as Total,
+SUM(tbl.MaleCount) as MaleCount,
+SUM(tbl.FemaleCount) as FemaleCount
+From (
+Select DateOfBirth,
+(Case When PersonsSex = 'Male' then 1 else 0 End) as MaleCount,
+(Case When PersonsSex = 'Female' then 1 else 0 End) as FemaleCount
+From ProfileInfo )as tbl
+Group By YEAR(tbl.DateOfBirth)
+
+--------------------------------------------------------------------------------------------
+
+select sum(tbl.total_join),tbl.*
+from
+(Select count(bastate) total_join, bastate,count(bacity),bacity
+from baprofileinfotbl
+group by bastate,bacity
+order by total_join
+) as tbl
+group by (tbl.total_join)
+
+---------------------------------------------------------------------------------------------
+
+Select tbl2.Bastate, tbl2.total_join, tbl1.bacity, tbl1.citycount
+from
+(Select  bastate,count(bacity) citycount,bacity
+from baprofileinfotbl
+group by bastate,bacity
+) as tbl1
+Inner Join 
+(Select count(bastate) total_join, bastate 
+from baprofileinfotbl                                                             
+group by bastate) as tbl2
+on
+tbl1.bastate = tbl2.bastate
+
+OR
+
+Select tbl2.Bastate, tbl2.total_join, tbl1.bacity, tbl1.citycount
+from
+(Select  bastate,count(bacity) citycount,bacity
+from baprofileinfotbl
+group by bastate,bacity
+) as tbl1
+Inner Join 
+(Select count(bastate) total_join, bastate 
+from baprofileinfotbl                                                             
+group by bastate) as tbl2
+on
+tbl1.bastate = tbl2.bastate
+
+------------------------------------------------------------------------------------------------
+
+To Find Duplicate Records in a Table
+
+Select baname, count(baname) Count1
+from baprofileinfotbl
+Group by baname 
+having count(baname) > 1
+
+
+Select Ph.PersonName, Ph.Phone
+From PhoneInfo Ph
+Where Ph.PersonName in
+	(Select PersonName from PhoneInfo 
+	GROUP BY PersonName
+	HAVING COUNT(PersonName) > 1)
+ORDER BY Ph.PersonName
+	
+
+------------------------------------------------------------------------------------------------
+
+ find out how many mariied and single people in any age group???
+
+select tbl.Age, sum(tbl.married) marriedcount, sum(tbl.single) Singlecount
+from
+(select baloginid,baname,badateofbirth,(case when bamaritalstatus='M' then 1 else 0 end) Married,
+(case when bamaritalstatus='S' then 1 else 0 end) Single,
+DATEDIFF(yyyy, badateofbirth, GETDATE())Age 
+from baprofileinfotbl) as Tbl
+group by tbl.Age;
+
+----------------------------------------------------------------------------------------------
+
+--give me productcode, prname, count(products)??
+
+select pdst.productcode, pdc.productdesc,count(pdst.productcode) , sum(pdst.amtreceived)
+from productdeliverystattbl pdst
+inner join products pdc on pdc.productcode=pdst.productcode
+group by pdst.productcode, pdc.productdesc
+
+or 
+
+select pdst.productcode,count(pdst.productcode)
+,(select productdesc from products where productcode=pdst.productcode), sum(pdst.amtreceived)
+from productdeliverystattbl pdst
+--inner join products pdc on pdc.productcode=pdst.productcode
+group by pdst.productcode
+
+----------------------------------------------------------------------------------------
+
+How to identify repeated records in MainTreeTBL
+
+select tbl.* from
+(select nameofba, count(nameofba)Repeatt
+from maintreetbl
+group by nameofba) tbl
+where tbl.repeatt > 3
+
+or
+
+select nameofba, count(nameofba)Repeatt
+from maintreetbl
+group by nameofba
+having (count(nameofba)> 3)
+
+---------------------------------------------------------------------------------------
+
+Spliting the "deliverystat" column and showing the sum, to know how many delivered and not delivered
+
+select tbl.productcode,sum(tbl.delivered_count) delivered_count,
+sum(tbl.Notdelivered_count) NotDelivered_Count, prd.productdesc
+from
+(select Productcode,deliverystat,(case when deliverystat='D' then 1 else 0 end) delivered_Count,
+(case when deliverystat='N' then 1 else 0 end) NotDelivered_Count
+from Productdeliverystattbl) as tbl
+inner join products prd on tbl.productcode = prd.productcode
+group by tbl.delivered_count,tbl.NotDelivered_Count,tbl.productcode,prd.productdesc
+
+Select tbl.ProductID, P.ProductDesc, 
+SUM(tbl.Delivered_Count) as Delivered, 
+SUM(tbl.NotDelivered_Count) as NotDelivered 
+From( 
+Select ProductID, 
+(Case when DeliveryStatus = 'Delivered' then 1 else 0 end) as Delivered_Count, 
+(Case when DeliveryStatus = 'NotDelivered' then 1 else 0 end) as NotDelivered_Count 
+From ProductDeliveryTBL) as tbl 
+INNER JOIN Product as P on tbl.ProductID = P.ProductID 
+GROUP BY tbl.ProductID, P.ProductDesc 
+ORDER BY tbl.ProductID; 
+-----------------------------------------------------------------------------------------
+
+2. Display deptno, sum sal dept wise, avg sal dept wise, but only those dept who have at least 5 employees.
+
+emp_id     emp_name     	depno       	     sal          
+ 1          ram                    10                1000
+ 2          pat                    20                2000
+
+select  depno , sum(sal), avg(sal), count(emp_id) totalEmp
+from employee
+group by depno
+having (count(emp_id) > 5)
+
+-------------------------------------------------------------------------------------------
+
+Find the Number of NonActive and Active Pins from the creditPinTbl
+
+select tbl.baloginid,Count(tbl.Creditpin),sum(tbl.active) Total_Active ,sum(tbl.Nonactive) Total_NonActive
+from
+(select baloginid, creditpin,(case when activestatus='A' then 1 else 0 end) Active,
+(case when activestatus='N' then 1 else 0 end) NonActive
+from CreditPinTbl) TBL
+group by tbl.baloginid
+
+--------------------------------------------------------------------------------------------
+
+--every product how many orders are there and how many suppliers are there?
+
+select tbl.t_products Product_id,tbl.p_name product_name,
+count(tbl.orderid) Total_orders,count(tbl.suppliername) Total_Supplier,
+tbl.suppliername 
+from
+(select od.orderid,od.productid T_products,pd.productname P_name,
+count(pd.supplierid) T_suppliers,sup.companyname suppliername
+from [order details] od
+inner join products pd on od.productid=pd.productid
+inner join suppliers sup on pd.supplierid=sup.supplierid
+group by od.orderid,od.productid,
+pd.productname,sup.companyname
+) tbl
+group by tbl.p_name,tbl.suppliername,tbl.t_products
+
+--OR
+
+select od.productid productsid,count(od.orderid) Total_orders,
+pd.productname Product_name,sup.companyname suppliername
+from [order details] od
+inner join products pd on od.productid=pd.productid
+inner join suppliers sup on pd.supplierid=sup.supplierid
+group by od.productid,pd.productname,sup.companyname
+
+---------------------------------------------------------------------------------------------
+
+-- for every supplier list how many products, suppliername,
+-- productname and the quantity produced ??
+
+select tbl.*,sum(o.quantity) total_quantity
+from
+(select s.companyname,p.supplierid,p.productid,p.productname
+from products p
+inner join suppliers s on p.supplierid=s.supplierid) tbl
+--order by p.supplierid) tbl
+inner join [order details] o on tbl.productid=o.productid
+group by tbl.supplierid,tbl.companyname,tbl.productid,tbl.productname
+order by tbl.companyname
+
+---------------------------------------------------------------------------------------------
+
+Joining three Tables
+
+select od.customerid,Co.companyname,od.orderid,od.Orderdate,od.Shippeddate,
+od.Requireddate,od.shipname,od.shipaddress, count(ord.productid) T_products
+from orders od
+inner join customers co on od.customerid=co.customerid
+inner join [order details] ord on od.orderid=ord.orderid
+group by ord.orderid,od.customerid,co.companyname,od.orderid,od.Orderdate,od.Shippeddate,
+od.Requireddate,od.shipname,od.shipaddress
+
+---------------------------------------------------------------------------------------------
+SELF JOIN
+
+Select E1.EmployeeID, E1.EmployeeName,E1.ManagerID, E2.EmployeeName as ManagerName, 
+E1.Salary, E1.Designation
+From EmployeeInfo E1
+INNER JOIN EmployeeInfo E2 on E1.ManagerID = E2.EmployeeID
+
+Select E1.EmployeeID, E1.EmployeeName, E1.ManagerID, 
+(Select EmployeeName from EmployeeInfo where EmployeeInfo.EmployeeID = E1.ManagerID) as ManagerName, 
+E1.Salary, E1.Designation
+From EmployeeInfo E1
+
+-------------------------------------------------------------------------------------------------
+SimpleAccounts:
+Select AcctMst.AccountID, REPLACE(CONVERT(VARCHAR(11), AcctMst.TranDate, 106), ' ', '-') as TranDate, 
+(Select TranDescription from TranDetail where TranKeyWord = AcctMst.TranType) as TranDescription,
+ AcctMst.CRDR, AcctMst.Amount,
+ (Select DeptDescription from DepartmentTypes where DepartmentID = AcctMst.DeptID) as DeptDescription,
+ (Select EmpFirstName + ' ' + EmpLastName from EmployeeMaster where EmpID = AcctMst.EmpID) as EmpName, 
+ AcctMst.TranDetails 
+ From AccountMaster AcctMst  
+ Where AcctMst.TranType = 'Server'  and CRDR = 'DR'
+
+--------------------------------------------------------------------------------------------------
+
+LearnerDetails Table :
+
+select tbl2.City, tbl2.Country, tbl2.CountOfUsers, CONVERT(Varchar(10), CONVERT(tinyint, tbl2.Percentage)) + '%' Percentage
+from
+(Select LD.City, (Select Country.Country from Country where Country.CountryID = LD.Country) Country, 
+COUNT(LD.City) CountOfUsers, tbl.TotalCount,
+ROUND(CONVERT(decimal, COUNT(LD.City))/ tbl.TotalCount, 2) * 100  Percentage
+from LearnerDetails LD, (Select count(Country) TotalCount From LearnerDetails) tbl
+GROUP BY LD.City, LD.Country, tbl.TotalCount ) tbl2
+
+OR
+
+select tbl2.City, tbl2.Country, tbl2.CountOfUsers, CONVERT(Varchar(10), CONVERT(tinyint, tbl2.Percentage)) + '%' Percentage
+from
+(Select LD.City, (Select Country.Country from Country where Country.CountryID = LD.Country) Country, 
+COUNT(LD.City) CountOfUsers, 
+ROUND(CONVERT(decimal, COUNT(LD.City))/ (Select count(Country) TotalCount From LearnerDetails), 2) * 100  Percentage
+from LearnerDetails LD
+GROUP BY LD.City, LD.Country ) tbl2
+
+-----------------------------------------------------------------------------------------
+DB: sampleDB
+
+Select * from FindDuplicate F1
+where exists (select F2.id from FindDuplicate F2
+where F2.ID <> F1.ID and F2.MEM_ID = F1.MEM_ID and F2.GRPNUM = F1.GRPNUM)
+
+select id, mem_id, grpnum
+from FindDuplicate t
+where exists(select *
+   from FindDuplicate t1
+   where t1.id <> t.id
+     and t1.mem_id = t.mem_id
+     and t1.grpnum = t.grpnum
+   )
+-------------------------------------------------------------------------------------------
+------------------------------------------------------------------------

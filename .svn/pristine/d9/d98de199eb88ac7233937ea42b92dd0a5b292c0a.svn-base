@@ -1,0 +1,465 @@
+﻿/* DEFAULTS
+----------------------------------------------------------*/
+/*
+body{
+font-size:14px;
+color:#000000; 
+background-color: #DDDCD8; 
+margin:0px;
+}
+*/
+body   
+{
+    
+    font-size: 14px;
+    
+    background-color: #DDDCD8;
+    margin: 0px;
+    padding: 0px;
+    /*color: #696969;*/
+    color:#000000;
+}
+
+body,p,h1,h2,h3,h4,table,td,th,ul,ol,textarea,input{
+font-family:Calibri,Arial Narrow,verdana,helvetica,arial,sans-serif;
+}
+
+a:link, a:visited
+{
+    color: #034af3;
+}
+
+a:hover
+{
+    color: #1d60ff;
+    text-decoration: none;
+}
+
+a:active
+{
+    color: #034af3;
+}
+
+p
+{
+    margin-bottom: 10px;
+    /*line-height: 1.6em;*/
+    font-size:16px;
+}
+
+
+/* HEADINGS   
+----------------------------------------------------------*/
+
+
+
+/* From mainstyle.css*/
+/*
+h1 {font-size:210%;margin-top:0px;font-weight:normal}
+h2 {font-size:180%;margin-top:10px;margin-bottom:10px;font-weight:normal}
+h3 {font-size:120%;font-weight:normal}
+h4 {font-size:100%;}
+h5 {font-size:90%;}
+h6 {font-size:80%;}
+
+h1,h2,h3,h4,h5,h6{
+background-color:transparent;
+color:#000000;
+}		*/
+
+h1, h2, h3, h4, h5, h6
+{
+    font-size: 1.5em;
+    color: #666666;
+    font-variant: small-caps;
+    text-transform: none;
+    font-weight: 200;
+    margin-bottom: 0px;
+}
+
+h1
+{
+    font-size: 1.6em;
+    padding-bottom: 0px;
+    margin-bottom: 0px;
+}
+
+h2
+{
+    font-size: 1.5em;
+    font-weight: 600;
+}
+
+h3
+{
+    font-size: 1.2em;
+}
+
+h4
+{
+    font-size: 1.1em;
+}
+
+h5, h6
+{
+    font-size: 1em;
+}
+
+/* this rule styles <h1> and <h2> tags that are the 
+first child of the left and right table columns */
+.rightColumn > h1, .rightColumn > h2, .leftColumn > h1, .leftColumn > h2
+{
+    margin-top: 0px;
+}
+
+
+/* PRIMARY LAYOUT ELEMENTS   
+----------------------------------------------------------*/
+pre
+{
+font-family:"courier new";
+font-size:110%;
+margin-left:0;
+margin-bottom:0;
+}
+
+.page
+{
+    width: 960px;
+    background-color: #fff;
+    margin: 20px auto 0px auto;
+    border: 1px solid #496077;
+}
+
+.header
+{
+    position: relative;
+    margin: 0px;
+    padding: 0px;
+    background: #4b6c9e;
+    width: 100%;
+}
+
+.header h1
+{
+    font-weight: 700;
+    margin: 0px;
+    padding: 0px 0px 0px 20px;
+    color: #f9f9f9;
+    border: none;
+    line-height: 2em;
+    font-size: 2em;
+}
+
+.main
+{
+    padding: 0px 12px;
+    margin: 12px 8px 8px 8px;
+    min-height: 420px;
+}
+
+.leftCol
+{
+    padding: 6px 0px;
+    margin: 12px 8px 8px 8px;
+    width: 200px;
+    min-height: 200px;
+}
+
+.footer
+{
+    color: #4e5766;
+    padding: 8px 0px 0px 0px;
+    margin: 0px auto;
+    text-align: center;
+    line-height: normal;
+}
+
+
+/* TAB MENU   
+----------------------------------------------------------*/
+div 	{width:100%;}
+img		{border:0;}
+
+div.hideSkiplink
+{
+    background-color:#3a4f63;
+    width:100%;
+}
+
+div.menu
+{
+    padding: 4px 0px 4px 8px;
+}
+
+div.menu ul
+{
+    list-style: none;
+    margin: 0px;
+    padding: 0px;
+    width: auto;
+}
+
+div.menu ul li a, div.menu ul li a:visited
+{
+    background-color: #465c71;
+    border: 1px #4e667d solid;
+    color: #dde4ec;
+    display: block;
+    line-height: 1.35em;
+    padding: 4px 20px;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+div.menu ul li a:hover
+{
+    background-color: #bfcbd6;
+    color: #465c71;
+    text-decoration: none;
+}
+
+div.menu ul li a:active
+{
+    background-color: #465c71;
+    color: #cfdbe6;
+    text-decoration: none;
+}
+
+/* Table 
+-----------------------------------------------------------*/
+
+table,th,td,input,textarea{
+font-size:100%;
+}
+
+/* FORM ELEMENTS   
+----------------------------------------------------------*/
+
+fieldset
+{
+    margin: 1em 0px;
+    padding: 1em;
+    border: 1px solid #ccc;
+}
+
+fieldset p 
+{
+    margin: 2px 12px 10px 10px;
+}
+
+fieldset.login label, fieldset.register label, fieldset.changePassword label
+{
+    display: block;
+}
+
+fieldset label.inline 
+{
+    display: inline;
+}
+
+legend 
+{
+    font-size: 1.1em;
+    font-weight: 600;
+    padding: 2px 4px 8px 4px;
+}
+
+input.textEntry 
+{
+    width: 320px;
+    border: 1px solid #ccc;
+}
+
+input.passwordEntry 
+{
+    width: 320px;
+    border: 1px solid #ccc;
+}
+
+div.accountInfo
+{
+    width: 42%;
+}
+
+/* MISC  
+----------------------------------------------------------*/
+
+.clear
+{
+    clear: both;
+}
+
+.title
+{
+    display: block;
+    float: left;
+    text-align: left;
+    width: auto;
+}
+
+.loginDisplay
+{
+    font-size: 1.1em;
+    display: block;
+    text-align: right;
+    padding: 10px;
+    color: White;
+}
+
+.loginDisplay a:link
+{
+    color: white;
+}
+
+.loginDisplay a:visited
+{
+    color: white;
+}
+
+.loginDisplay a:hover
+{
+    color: white;
+}
+
+.failureNotification
+{
+    font-size: 1.2em;
+    color: Red;
+}
+
+.bold
+{
+    font-weight: bold;
+}
+
+.submitButton
+{
+ 	font-family: Verdana, Arial, Helvetica, sans-serif;
+	font-size: 11px;
+    text-align: right;
+    padding-right: 10px;
+}
+
+.runtext1 {
+	font-family: Verdana, Arial, Helvetica, sans-serif;
+	font-size: 11px;
+	color: #333333;
+	text-align: justify;
+}
+
+.inputbox {
+	font-family: Verdana, Arial, Helvetica, sans-serif;
+	font-size: 12px;
+	color: #000000;
+	border: 1px solid #999999;
+}
+
+.sqlinputbox {
+	font-family: Verdana, Arial, Helvetica, sans-serif;
+	font-size: 13px;
+	color: #000000;
+	border: 1px solid #999999;
+}
+
+.runtext14 {
+	font-family: Verdana, Arial, Helvetica, sans-serif;
+	height:15px;
+	font-size: 13px;
+	font-weight:bold;
+	color: #333333;
+	/*text-align: justify;*/
+}
+
+.runtext15 {
+	font-family: Verdana, Arial, Helvetica, sans-serif;
+	/*height:15px;*/
+	font-size: 13px;
+	color: Black;
+	/*text-align: justify;*/
+}
+
+.runtextLogin {
+	font-family: Verdana, Arial, Helvetica, sans-serif;
+	/*height:15px;*/
+	font-size: 12px;
+	color: Black;
+	/*text-align: justify;*/
+}
+
+h1.mainheading
+{
+margin:0px;
+font-size: 1.8em;
+padding-top:5px;
+/*color: #333333;*/
+color: black;
+font-weight:bold;
+border-top:1px solid #d4d4d4;
+clear:both;
+}
+
+
+
+h2.mainheading
+{
+margin:0px;
+padding-top:5px;
+/*color: #333333;*/
+font-size: 15px;
+color: black;
+font-weight:bold;
+border-top:1px solid #d4d4d4;
+clear:both;
+}
+
+div.codehighlight
+{
+ width:675px;margin: 5px; padding: 10px; border: thin solid #808080; background-color: #C5C3C0;margin: 5px; padding: 10px; border: thin solid #808080;    
+}
+
+div.highlightregister
+{
+ width:603px;margin: 5px; padding: 10px; border: thin solid #808080; background-color: #C5C3C0;margin: 5px; padding: 10px; border: thin solid #808080;  
+}
+/* #474724 #2B50C1 #423809*/
+.tableheader
+{
+    font-family: Verdana, Arial, Helvetica, sans-serif;
+    font-size: 13px;
+    font-weight: bolder;
+    color:#ffffff;
+    background-color: #224666;
+}
+
+.tablerows
+{
+    font-family: Verdana, Arial, Helvetica, sans-serif;
+    font-size: 13px;
+}
+
+.demolinksleftdiv
+{
+    /*<font color="red" face="Calibri" size="3"><b>*/
+    font-family: Verdana;
+    font-weight: bolder;
+    color: #002952;
+    font-size: 4;
+}
+
+.demolinkshighligted
+{
+    /*<font color="red" face="Calibri" size="3"><b>*/
+    font-family: Verdana;
+    font-weight: bolder;
+    color: Red;
+    font-size: 4;
+}
+
+
+    a.topnav1:link {color:#66070F;text-decoration:none;font-weight:bold;font-size:medium;}
+    a.topnav1:visited {color:#66070F;text-decoration:none;font-weight:bold;font-size:medium;}
+    a.topnav1:hover,a.topnav1:active {color:#66070F;text-decoration:none;font-weight:bold;font-size:medium;}
+
+    a.topnav2:link {color:#000099;font-weight:bold;}
+    a.topnav2:hover,a.topnav2:active {color:#ff4800;font-weight:bold;}

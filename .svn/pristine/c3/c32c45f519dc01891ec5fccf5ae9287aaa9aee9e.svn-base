@@ -1,0 +1,202 @@
+<%@ Page Language="C#" AutoEventWireup="true" CodeFile="HTMLDefault.aspx.cs" Inherits="HTML_HTMLDefault" %>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html style="height: 100%;" lang="en-US">
+<head> 
+    <meta http-equiv="content-type" content="text/html; charset=windows-1252">
+
+    <%
+        clsSQLFundasCommon objSQLFundasCommon = new clsSQLFundasCommon();
+        Response.Write(objSQLFundasCommon.SQLMetaTags());
+    %>
+
+    <title> HTML Tutorial - Create Web Pages </title>
+    <!-- Main -->
+    <link rel="stylesheet" type="text/css" href="../javascript/mainstyle.css">
+    <link href="../Styles/Site.css" rel="stylesheet" type="text/css" />
+</head>
+<!-- body -->
+
+<body style="position: relative; min-height: 100%; top: 0px;">
+
+<form id="form1" runat="server">
+
+<div id="top">
+	<%
+        //Top Banner Image     
+        clsSQLFundasCommon objSQLFundasCommon = new clsSQLFundasCommon();   
+        Response.Write(objSQLFundasCommon.FundasTopBanner());        
+	%>
+	
+    <% 
+        //Top Bar Immediately after the Top Banner
+        clsSQLFundasMenu objSQLLeftMenu = new clsSQLFundasMenu();
+        Response.Write(objSQLLeftMenu.GetTopMenu());
+    %>
+	
+	<div id="page">
+		<!-- Ads -->
+		<%
+		    //Top Middle Row 3 AD's    
+            Response.Write(objSQLLeftMenu.TopMiddle3ADs());
+		%>
+
+        <%-- Required piece of html related to Alignment --%>
+		<div style="clear:both;"></div>
+		
+		<div id="leftTutLinks">
+            <%
+                clsHTMLFundasMenu objHTMLFUndasMenu = new clsHTMLFundasMenu();
+                
+                //Left Menu
+                Response.Write(objHTMLFUndasMenu.GetHTMLTutorialLeftMenu("HTMLDefault.aspx"));
+                objHTMLFUndasMenu = null;
+            %>
+		</div>  <!-- Closing div leftTutLinks -->
+
+		<div id="main">			
+            <h1 class="mainheading">Create Web Pages<span class="style_h1"> - with HTML</span></h1><br />
+            <!-- Error message from other pages -->
+
+            <br />
+            <div class="topic">
+            <div class="Previous"><a class="topic" href="#">« Previous Chapter</a></div>
+            <div class="movenext"><a class="topic" href="#">Next Chapter » Update SQL</a></div>
+            </div>
+
+            <h2 class="subheading">HTML Tutorial - Create Web Pages</h2>
+
+            <div class="runtext15">
+
+            <p>
+            HTML or Hypertext Markup Language, is the most widely used language on Web.<br /><br />
+            Technically, HTML is not a programming language, but rather a markup language.<br /><br />
+            This tutorial gives a complete understanding on HTML.
+            </p>
+
+            <h2 class="subheading"><b>Before you begin:</b></h2>
+            <br />
+            Before you begin, it's important that you know Windows or Unix. A working knowledge of Windows or Unix makes it much easier to learn HTML.
+            <br /><br />
+            You should be familiar with:<br />
+            <ul>
+            <li>Basic word processing using any text editor.</li>
+            <li>How to create directories and files.</li>
+            <li>How to navigate through different directories.</li>
+            <li>Basic understaning on internet browsing using a browser like Internet Explorer or Firefox etc.</li>
+            </ul>
+        
+            <h2 class="subheading"><b>HTML Introduction.</b></h2> 
+
+            <p>
+            HTML stands for <b>H</b>yper <b>T</b>ext <b>M</b>arkup <b>L</b>anguage, and it is the most widely used language to write Web Pages. As its name suggests, HTML is a markup language.
+            </p>
+            <ul>
+            <li>Hypertext refers to the way in which Web pages (HTML documents) are linked together. When you click a link in a Web page, you are using hypertext.</li>
+            <li>Markup Language describes how HTML works. With a markup language, you simply "mark up" a text document with tags that tell a Web browser how to structure it to display.</li>
+            </ul>
+            <p>
+            Originally, HTML was developed with the intent of defining the structure of documents like headings, paragraphs, lists, and so forth to facilitate the sharing of scientific information between researchers.</p>
+            <p>
+            All you need to do to use HTML is to learn what type of markup to use to get the results you want.
+            </p>
+            <br /><br />
+
+
+
+
+
+            <!--
+
+
+        
+                <h2 class="subheading">The INSERT INTO Statement</h2>
+                <br /><br />
+                The INSERT INTO statement is used to insert a new row in a table. <br /><br />
+
+                <h2 class="subheading">SQL INSERT INTO Syntax</h2> <br /><br />
+
+                INSERT INTO statement in two ways. <br /><br />
+
+                The first way doesn't specify the column names, only their values:<br /> <br />
+                Note: Values of the columns need to be specified in the same order as in the Database Table.<br /><br />
+ 
+                        <div class="codehighlight">
+                        INSERT INTO table_name<br />
+                        VALUES (value1, value2, value3,...)
+                        <br />
+                        </div> 
+                <br /> 
+
+                The second way specifies both the column names and the values to be inserted:<br /><br />
+                Note: Here the columns of the Table can be specified in any order provided the values are in the same order.<br /><br />
+                    <div class="codehighlight">
+                INSERT INTO table_name (column1, column2, column3,...)<br />
+                VALUES (value1, value2, value3,...)</div> <br /><br />
+                
+        
+            <br /><br />
+
+            Below is shown a "Orders" table:            
+
+            <br />
+            <div id="divOrdersTBL" runat="server" ></div>
+            <br />
+
+            
+        
+           <h2 class="subheading">SQL INSERT INTO Example</h2>
+                <br />
+                
+               
+               -->
+               
+            </div>  <!-- closing runtext15 -->
+
+            <div class="topic">
+            <div class="Previous"><a class="topic" href="#">« Previous Chapter</a></div>
+            <div class="movenext"><a class="topic" href="SQLExampleUpdate.aspx">Next Chapter » Update SQL</a></div>
+            </div>
+
+        <%
+		    //Bottom Middle 2 AD's    
+            Response.Write(objSQLLeftMenu.BottomMiddle2ADs());
+		%>			
+		</div> <!-- Closing Div for main -->
+		
+		<div id="rightTutLinks">
+        <%
+            //Right Most 3 AD's
+            Response.Write(objSQLLeftMenu.RightMost3Boxes());
+        %>
+		
+        <%
+            //Flying in the Sky AD in the Middle of the webpage
+            Response.Write(objSQLLeftMenu.MiddleWideSkyAD());
+        %>
+
+		</div> <!-- Closing div rightTutLinks -->
+
+		<div style="clear:both;"></div>
+
+		<hr />
+		<div id="footer">
+			<br>
+                
+			<%
+                //If decide to put any footer Links use this Method	 	    
+                Response.Write(objSQLFundasCommon.FundaFooterCode());
+		    %>			
+            
+			<%
+                //For Footer Text HTML
+                Response.Write(objSQLFundasCommon.FooterTextCode());
+                objSQLFundasCommon.DisposeObject(); objSQLFundasCommon = null; 	    
+		     %>							
+		</div> 
+	</div> <!-- Closing div page -->
+</div> <!-- Closing div top -->
+
+</form>
+</body>
+</html>

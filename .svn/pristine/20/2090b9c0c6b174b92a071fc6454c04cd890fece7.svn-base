@@ -1,0 +1,14 @@
+﻿<!DOCTYPE html>
+<html>
+<body>
+
+<font face="Arial">Text in Arial</font><br />
+
+<font face="Times New Roman">Times New Roman</font><br />
+
+<font face="Comic sans MS">Comic sans MS</font><br />
+
+<font face="Bodoni MT Black">Bodoni MT Black</font><br />
+
+</body>
+</html>
